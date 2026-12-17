@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TK 加速器使用教程｜Clash、小火箭与路由器配置合集</title>
+<meta name="description" content="TK 加速器上手教程合集：Windows Clash Verge Rev 配置、iOS 小火箭导入、Android 客户端、OpenWrt 路由器全局代理与首次连接检查清单。">
+<meta name="keywords" content="Clash教程,小火箭教程,加速器使用教程,OpenWrt代理">
+<meta name="author" content="TK 加速器线路组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0a1e3a">
+<link rel="canonical" href="https://tkspeed.com.cn/guides.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TK 加速器">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="TK 加速器使用教程｜Clash、小火箭与路由器配置合集">
+<meta property="og:description" content="TK 加速器上手教程合集：Windows Clash Verge Rev 配置、iOS 小火箭导入、Android 客户端、OpenWrt 路由器全局代理与首次连接检查清单。">
+<meta property="og:url" content="https://tkspeed.com.cn/guides.html">
+<meta property="og:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TK 加速器使用教程｜Clash、小火箭与路由器配置合集">
+<meta name="twitter:description" content="TK 加速器上手教程合集：Windows Clash Verge Rev 配置、iOS 小火箭导入、Android 客户端、OpenWrt 路由器全局代理与首次连接检查清单。">
+<meta name="twitter:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/style.css" as="style">
+<link rel="stylesheet" href="assets/style.css?v=1796648178">
+<!-- DNS 预连接：缩短首屏握手 -->
+<link rel="preconnect" href="https://tkspeed.com.cn" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "TK 加速器使用教程",
+  "url": "https://tkspeed.com.cn/guides.html",
+  "inLanguage": "zh-CN",
+  "description": "按设备分类的客户端配置教程与首次连接检查清单。"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="TK 加速器首页">
+      <img src="assets/icon-192.png" width="34" height="34" alt="TK 加速器标志" fetchpriority="high">
+      <span><b>TK 加速器</b><i>IEPL 专线网络 · tkspeed.com.cn</i></span>
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="nodes.html">节点线路</a></li>
+        <li><a href="latency-review.html">晚高峰实测</a></li>
+        <li><a href="clash-setup.html">Clash 配置</a></li>
+        <li><a href="guides.html" class="active">使用教程</a></li>
+        <li><a href="blog.html">技术文章</a></li>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-hot head-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">注册领取试用</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="展开导航"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="面包屑"><div class="wrap"><a href="index.html">首页</a> <span aria-hidden="true">/</span> <span>使用教程</span></div></nav><section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">使用教程</p>
+    <h1>按设备找教程，四步就走完</h1>
+    <p class="lede">订阅导入只是第一步，真正决定体验的是 DNS 模式、测速组参数和规则顺序这三处。下面按设备分开写，每篇都能独立看完。</p>
+    <div class="tag-row"><span class="tag">Windows</span><span class="tag">iOS</span><span class="tag">Android</span><span class="tag">路由器</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid g2">
+      <article class="card">
+        <div class="ico">W</div>
+        <h2 class="guide-card-title">Windows：Clash Verge Rev</h2>
+        <p>导入订阅、改 fake-ip、配 url-test 测速组与四条分流规则。包含一份可以直接替换的完整配置文件。</p>
+        <p style="margin-top:12px"><a class="btn btn-sea btn-sm" href="clash-setup.html">打开教程</a></p>
+      </article>
+      <article class="card">
+        <div class="ico g">i</div>
+        <h2 class="guide-card-title">iOS：Shadowrocket 小火箭</h2>
+        <p>订阅类型选择、节点测速、三种模式差别、三条规则覆盖九成场景，以及必须关闭的两个系统开关。</p>
+        <p style="margin-top:12px"><a class="btn btn-sea btn-sm" href="shadowrocket-setup.html">打开教程</a></p>
+      </article>
+      <article class="card">
+        <div class="ico o">R</div>
+        <h2 class="guide-card-title">路由器：OpenWrt 全局代理</h2>
+        <p>ShellCrash 安装、订阅导入、透明代理与 TUN 的取舍，以及 512MB 内存设备的吞吐实测。</p>
+        <p style="margin-top:12px"><a class="btn btn-sea btn-sm" href="openwrt-router-global.html">打开教程</a></p>
+      </article>
+      <article class="card">
+        <div class="ico p">D</div>
+        <h2 class="guide-card-title">排障：DNS 与解析</h2>
+        <p>解析错了，代理再快也没用。三种典型症状、检测命令，以及 Clash 与 iOS 两侧的修正方式。</p>
+        <p style="margin-top:12px"><a class="btn btn-sea btn-sm" href="dns-leak-and-pollution.html">打开教程</a></p>
+      </article>
+    </div>
+
+    <h2 style="margin-top:44px">首次连接检查清单</h2>
+    <ol class="steps">
+      <li><h3>确认订阅已同步</h3><p>客户端里能看到完整节点列表，并且显示更新时间为今天。拉不到就回用户中心重新复制地址。</p></li>
+      <li><h3>对节点做一次测速</h3><p>全部节点测一轮，排除掉连续两次超时的线路，保留延迟最低的三四条，加入自动测速组。</p></li>
+      <li><h3>检查 DNS 模式</h3><p>Clash 用 fake-ip，并且必须有 fallback-filter；小火箭开启 DoH。DNS 不对，后面全白搭。</p></li>
+      <li><h3>验证实际解析路径</h3><p>打开浏览器访问一个海外站点，用开发者工具看请求的 TTFB。超过 800 毫秒说明链路或 DNS 有问题。</p></li>
+      <li><h3>跑一次本地延迟采样</h3><p>按实测页的脚本采 20 组数据，和你现用的方案对比，确认是否值得长期使用。</p></li>
+    </ol>
+
+    <div class="ad-slot" style="padding:0;margin-top:34px">
+      <aside class="ad-box">
+        <span class="ad-label">广告</span>
+        
+        <div class="ad-copy">
+          <b>Clash 机场推荐</b>
+          <i>注册后即可在用户中心拿到订阅地址，按上面四步配好就能用。</i>
+          <a class="btn btn-hot btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">加速器下载</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+<section data-seo-expand="1" class="section"><div class="wrap"><h2 style="margin-top:32px">常见卡点与对应处理</h2>
+<h3 style="margin-top:22px">装完连不上</h3><ul><li>检查客户端是否显示已接管系统代理，未接管时浏览器不会走代理。</li><li>确认订阅已更新，旧配置可能指向已下线的入口。</li><li>在客户端内对节点做一次延迟测试，无返回说明握手通路不通。</li></ul><h3 style="margin-top:22px">能连上但国内网站变慢</h3><p>这是分流规则未生效的典型表现：所有流量都走了代理。把模式切回规则模式，并确认规则库为最新版本，国内域名应在直连列表内。</p><h3 style="margin-top:22px">休眠唤醒后失效</h3><p>系统休眠会释放虚拟网卡，部分客户端不会自动恢复。在客户端设置中开启“唤醒后自动重连”，或每次唤醒后手动点一次重连。</p><h3 style="margin-top:22px">配置文件解析失败</h3><p>多为订阅内容被截断，重新拉取订阅即可；若持续失败，用浏览器直接访问订阅地址，确认返回的是配置文本而不是登录页。</p></div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">TK 加速器 · tkspeed.com.cn</div>
+      <p>做跨境线路这件事，我们把每一晚的实测数据摊开给你看。本站在售产品为海外网络加速订阅服务，节点覆盖香港、日本、新加坡、美西与欧洲，支持 Clash、Shadowrocket、v2rayN 等主流客户端。</p>
+      <p class="foot-note">测速数据均标注机位与采样时间，换运营商、换城市结果会变，购买前建议先用试用流量自行复测。</p>
+    </div>
+    <div>
+      <h4>线路与实测</h4>
+      <ul>
+        <li><a href="nodes.html">节点线路总览</a></li>
+        <li><a href="latency-review.html">晚高峰延迟实测</a></li>
+        <li><a href="iplc-vs-relay.html">IEPL 与中转对比</a></li>
+        <li><a href="clash-setup.html">Clash 订阅配置</a></li>
+        <li><a href="shadowrocket-setup.html">小火箭节点导入</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>选购与使用</h4>
+      <ul>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+        <li><a href="guides.html">上手教程合集</a></li>
+        <li><a href="blog.html">技术文章</a></li>
+        <li><a href="about.html">关于本站</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>站务</h4>
+      <ul>
+        <li><a href="sitemap.xml">Sitemap</a></li>
+        <li><a href="robots.txt">robots.txt</a></li>
+        <li><a href="terms.html">服务条款</a></li>
+        <li><a href="privacy.html">隐私说明</a></li>
+        <li><a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">用户中心入口</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 tkspeed.com.cn　本站为 TK 加速器的线路记录与技术文档站，所有测速结果来自自有测试机位。</span>
+    <span>最近更新：2026-12-07</span>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="回到页首">↑</button>
+<script src="assets/main.js?v=1796648178" defer></script>
+
+<img src="assets/ad-popup.png" width="1200" height="300" alt="Clash 机场推荐广告" loading="lazy" referrerpolicy="no-referrer">
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shadowrocket 小火箭导入 TK 加速器节点与三分流规则实战</title>
+<meta name="description" content="iOS 端 Shadowrocket 从零接入 TK 加速器：订阅类型选择、节点测速、三分流规则写法、iOS 15 以上需要关闭的两个系统开关，以及订阅拉取失败的四种原因。">
+<meta name="keywords" content="Shadowrocket订阅,小火箭节点导入,小火箭分流规则,iOS加速器配置">
+<meta name="author" content="TK 加速器线路组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0a1e3a">
+<link rel="canonical" href="https://tkspeed.com.cn/shadowrocket-setup.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TK 加速器">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Shadowrocket 小火箭导入 TK 加速器节点与三分流规则实战">
+<meta property="og:description" content="iOS 端 Shadowrocket 从零接入 TK 加速器：订阅类型选择、节点测速、三分流规则写法、iOS 15 以上需要关闭的两个系统开关，以及订阅拉取失败的四种原因。">
+<meta property="og:url" content="https://tkspeed.com.cn/shadowrocket-setup.html">
+<meta property="og:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shadowrocket 小火箭导入 TK 加速器节点与三分流规则实战">
+<meta name="twitter:description" content="iOS 端 Shadowrocket 从零接入 TK 加速器：订阅类型选择、节点测速、三分流规则写法、iOS 15 以上需要关闭的两个系统开关，以及订阅拉取失败的四种原因。">
+<meta name="twitter:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/style.css" as="style">
+<link rel="stylesheet" href="assets/style.css?v=1796648178">
+<!-- DNS 预连接：缩短首屏握手 -->
+<link rel="preconnect" href="https://tkspeed.com.cn" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "小火箭导入 TK 加速器：订阅、规则与断连排查",
+  "description": "iOS 端 Shadowrocket 从零接入 TK 加速器：订阅类型选择、节点测速、三分流规则写法、iOS 15 以上需要关闭的两个系统开关，以及订阅拉取失败的四种原因。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-06",
+  "author": {
+    "@type": "Organization",
+    "name": "TK 加速器线路组",
+    "url": "https://tkspeed.com.cn/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TK 加速器",
+    "url": "https://tkspeed.com.cn/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tkspeed.com.cn/shadowrocket-setup.html"
+  },
+  "image": "https://tkspeed.com.cn/assets/img/routing-map.png",
+  "keywords": "Shadowrocket订阅,小火箭节点导入,小火箭分流规则,iOS加速器配置",
+  "articleSection": "网络加速技术"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://tkspeed.com.cn/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "技术文章",
+      "item": "https://tkspeed.com.cn/blog.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="TK 加速器首页">
+      <img src="assets/icon-192.png" width="34" height="34" alt="TK 加速器标志" fetchpriority="high">
+      <span><b>TK 加速器</b><i>IEPL 专线网络 · tkspeed.com.cn</i></span>
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="nodes.html">节点线路</a></li>
+        <li><a href="latency-review.html">晚高峰实测</a></li>
+        <li><a href="clash-setup.html">Clash 配置</a></li>
+        <li><a href="guides.html">使用教程</a></li>
+        <li><a href="blog.html" class="active">技术文章</a></li>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-hot head-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">注册领取试用</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="展开导航"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="面包屑"><div class="wrap"><a href="index.html">首页</a> <span aria-hidden="true">/</span> <span>技术文章</span></div></nav><section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">技术文章</p>
+    <h1>小火箭导入 TK 加速器：订阅、规则与断连排查</h1>
+    <p class="lede">小火箭的界面比 Clash 简洁，但规则语法是另一套。没搞清「配置模式」和「全局模式」的区别，很容易出现连上了却没走代理的情况。</p>
+    <div class="tag-row"><span class="tag">Shadowrocket</span><span class="tag">iOS</span><span class="tag">配置教程</span></div>
+  </div>
+</section>
+
+<div class="wrap layout">
+  <article class="article">
+    <div class="meta-row">
+      <span>发布于 2026-12-04</span>
+      <span>更新于 2026-12-06</span>
+      <span>阅读约 9 分钟</span>
+      <span>作者：TK 加速器线路组</span>
+    </div>
+    <nav aria-label="本文目录" class="toc"><b>本文目录</b><ol><li><a href="#sub">订阅类型别选错</a></li><li><a href="#speed">导入后的第一件事：测速</a></li><li><a href="#mode">三种模式的实际差别</a></li><li><a href="#rules">三条规则覆盖九成场景</a></li><li><a href="#ios">iPhone 上必须关的两个开关</a></li><li><a href="#trouble">拉取失败的排查顺序</a></li></ol></nav>
+    
+<p>Shadowrocket（俗称小火箭）是 iOS 上使用最广泛的代理客户端，买断制，更新稳定。它的订阅逻辑和 Clash 不一样：一条订阅可以只给节点，也可以连配置文件一起下发。分不清这两者，就会出现「导入成功但规则没生效」。</p>
+
+<h2 id="sub">订阅类型别选错</h2>
+<p>首页右上角「+」→ 类型选择 <strong>Subscribe</strong>（订阅），把 TK 加速器用户中心的订阅地址粘进去，备注随便写。保存后下拉页面刷新，节点会一次性出现。</p>
+<p>如果用户中心还提供了一条「配置地址」（通常是 <code>.conf</code> 结尾），那是完整配置，导入方式不同：要在「配置」页里添加，而不是在首页加订阅。完整配置里包含规则和策略组，适合不想自己写规则的人；只要节点的用户，用 Subscribe 就够了。</p>
+
+<div class="note ok">
+<p>实操建议：先用 Subscribe 导入节点，再在「配置」里自己写规则。这样订阅更新时节点会自动同步，而你的规则不会被覆盖。</p>
+</div>
+
+<h2 id="speed">导入后的第一件事：测速</h2>
+<p>节点列表左上角有一个闪电图标，点一下会对全部节点做一次延迟测试。测试走的是 TCP 握手，不代表实际带宽，但足够判断哪条线路可用。</p>
+<p>测速结果里如果出现大量超时，先不要急着换订阅，检查三件事：</p>
+<ul>
+<li>是不是还挂着另一个 VPN 的配置？两个同时开，路由表会冲突。</li>
+<li>iOS 系统设置里「无线局域网 → 当前网络 → 配置代理」是不是还残留着手动代理。</li>
+<li>订阅地址是不是复制时带上了空格或换行。这是最高频的原因。</li>
+</ul>
+
+<h2 id="mode">三种模式的实际差别</h2>
+<ul>
+<li><strong>配置（Rule）</strong>：按规则分流。国内直连、海外走代理。日常用这个。</li>
+<li><strong>代理（Proxy）</strong>：所有流量走代理，包括国内站点。流量消耗大，只在排查问题时用。</li>
+<li><strong>直连（Direct）</strong>：全部不走代理。用来临时关闭加速。</li>
+</ul>
+<p>很多人为了「彻底」会把模式长期放在「代理」，结果国内视频全部绕道海外，既慢又费流量。记住一条：日常永远用配置模式。</p>
+
+<h2 id="rules">三条规则覆盖九成场景</h2>
+<p>小火箭的规则语法接近 Surge，关键字段是 <code>DOMAIN-SUFFIX</code>、<code>GEOIP</code>、<code>FINAL</code>。在「配置 → 编辑当前配置」里找到 <code>[Rule]</code> 段，把下面三条加上去就够日常使用：</p>
+<pre><code>[Rule]
+DOMAIN-SUFFIX,openai.com,TK-AUTO
+DOMAIN-SUFFIX,netflix.com,TK-AUTO
+DOMAIN-SUFFIX,googlevideo.com,TK-AUTO
+GEOIP,CN,DIRECT
+FINAL,TK-AUTO</code></pre>
+<p>其中 <code>TK-AUTO</code> 要对应你在 <code>[Proxy Group]</code> 里定义的策略组名。如果你想更精细，可以在规则里把 <code>github.com</code> 也加进来——包管理器拉依赖时走代理会稳定得多。</p>
+
+<h2 id="ios">iPhone 上必须关的两个开关</h2>
+<p>iOS 15 之后系统加了两层限制，不关掉会出现「小火箭显示已连接但网页打不开」：</p>
+<ol class="steps">
+<li><h3>关闭「限制 IP 地址跟踪」</h3><p>设置 → 无线局域网 → 当前网络右侧感叹号 → 限制 IP 地址跟踪，改为关闭。开启时系统会随机化源地址，部分节点会判定异常。</p></li>
+<li><h3>关闭「iCloud 私密转发」</h3><p>设置 → Apple ID → iCloud → 私密转发，关闭。它本身是一个代理，和外接客户端叠加会形成双重转发，延迟直接翻倍。</p></li>
+<li><h3>确认「后台 App 刷新」没被限制</h3><p>设置 → 通用 → 后台 App 刷新，确保小火箭是开启状态，否则切到别的 App 后连接会被系统挂起。</p></li>
+</ol>
+
+<figure>
+<img src="assets/img/config-preview.png" width="1000" height="600" alt="小火箭与 Clash 通用的配置片段示意" loading="lazy">
+<figcaption>图 3：规则段与策略组的对应关系。策略组名写错是规则不生效的首要原因。</figcaption>
+</figure>
+
+<h2 id="trouble">拉取失败的排查顺序</h2>
+<p>订阅地址填对了还是拉不到节点，按这个顺序查，能解决八成问题：</p>
+<ol>
+<li>先用浏览器能不能打开订阅地址。打不开说明地址本身失效，回用户中心重新复制。</li>
+<li>看返回内容。正常应该是 base64 编码的节点列表，或者一段 YAML。如果返回 HTML 登录页，说明链接不完整。</li>
+<li>换一下订阅的 UA。部分服务端按 UA 返回不同格式，小火箭要选 <code>Shadowrocket</code> 前缀。</li>
+<li>检查系统时间。iOS 时间偏差超过五分钟会导致 TLS 握手失败，表现就是一直转圈。</li>
+</ol>
+<p>iOS 端的体验与网络延迟关系不大，和节点稳定性关系更大。关于哪些场景应该选香港还是日本节点，参考 <a href="node-selection.html">节点选型指南</a>。</p>
+
+    <div class="note info" style="margin-top:34px">
+      <p><strong>关于数据：</strong>文中所有延迟、丢包与带宽数字都来自自有测试机位，采样时间与客户端版本在正文中标注。换城市、换运营商结果会变，复测脚本可直接使用。</p>
+    </div>
+    <p style="margin-top:26px"><a class="btn btn-sea" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取 TK 加速器试用节点</a>
+       <a class="btn btn-line" href="blog.html" style="margin-left:8px">返回文章列表</a></p>
+  </article>
+  <aside class="side">
+    <div class="side-card">
+      <h3>TK 加速器订阅</h3>
+      <p>港日新三地 IEPL 入口，24 条在售线路，晚高峰不限速。</p>
+      <div class="side-stat"><span>香港主口</span><b>28ms</b></div>
+      <div class="side-stat"><span>东京 IPLC</span><b>41ms</b></div>
+      <div class="side-stat"><span>晚高峰丢包</span><b>0.0%</b></div>
+      <p style="margin-top:14px"><a class="btn btn-hot" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">获取订阅地址</a></p>
+    </div>
+    <div class="side-card light">
+      <h3>继续阅读</h3>
+      <ul class="side-links">
+        <li><a href="latency-review.html">晚高峰 12 晚、2160 次采样：TK 加速器真实延迟记录</a></li><li><a href="clash-setup.html">Clash Verge Rev 接入 TK 加速器：六个必改参数与分流规则</a></li><li><a href="iplc-vs-relay.html">IEPL、IPLC、公网中转：三条路径到底差在哪一段</a></li><li><a href="node-selection.html">节点不是越多越好：按场景挑线路的四个判据</a></li><li><a href="streaming-8k-test.html">8K 视频压力测试：单次峰值 70Mbps 下谁先转圈</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">TK 加速器 · tkspeed.com.cn</div>
+      <p>做跨境线路这件事，我们把每一晚的实测数据摊开给你看。本站在售产品为海外网络加速订阅服务，节点覆盖香港、日本、新加坡、美西与欧洲，支持 Clash、Shadowrocket、v2rayN 等主流客户端。</p>
+      <p class="foot-note">测速数据均标注机位与采样时间，换运营商、换城市结果会变，购买前建议先用试用流量自行复测。</p>
+    </div>
+    <div>
+      <h4>线路与实测</h4>
+      <ul>
+        <li><a href="nodes.html">节点线路总览</a></li>
+        <li><a href="latency-review.html">晚高峰延迟实测</a></li>
+        <li><a href="iplc-vs-relay.html">IEPL 与中转对比</a></li>
+        <li><a href="clash-setup.html">Clash 订阅配置</a></li>
+        <li><a href="shadowrocket-setup.html">小火箭节点导入</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>选购与使用</h4>
+      <ul>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+        <li><a href="guides.html">上手教程合集</a></li>
+        <li><a href="blog.html">技术文章</a></li>
+        <li><a href="about.html">关于本站</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>站务</h4>
+      <ul>
+        <li><a href="sitemap.xml">Sitemap</a></li>
+        <li><a href="robots.txt">robots.txt</a></li>
+        <li><a href="terms.html">服务条款</a></li>
+        <li><a href="privacy.html">隐私说明</a></li>
+        <li><a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">用户中心入口</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 tkspeed.com.cn　本站为 TK 加速器的线路记录与技术文档站，所有测速结果来自自有测试机位。</span>
+    <span>最近更新：2026-12-07</span>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="回到页首">↑</button>
+<script src="assets/main.js?v=1796648178" defer></script>
+</body>
+</html>

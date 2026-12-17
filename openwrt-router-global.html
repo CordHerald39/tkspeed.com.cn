@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OpenWrt 软路由全局代理：ShellCrash 部署与 TUN 模式实践</title>
+<meta name="description" content="给电视盒子、游戏机、智能电视统一走代理的可行方案：OpenWrt 安装 ShellCrash、导入 TK 加速器订阅、开启 TUN 模式的完整步骤与内存占用实测。">
+<meta name="keywords" content="OpenWrt代理,ShellCrash教程,路由器全局代理,TUN模式">
+<meta name="author" content="TK 加速器线路组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0a1e3a">
+<link rel="canonical" href="https://tkspeed.com.cn/openwrt-router-global.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TK 加速器">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="OpenWrt 软路由全局代理：ShellCrash 部署与 TUN 模式实践">
+<meta property="og:description" content="给电视盒子、游戏机、智能电视统一走代理的可行方案：OpenWrt 安装 ShellCrash、导入 TK 加速器订阅、开启 TUN 模式的完整步骤与内存占用实测。">
+<meta property="og:url" content="https://tkspeed.com.cn/openwrt-router-global.html">
+<meta property="og:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenWrt 软路由全局代理：ShellCrash 部署与 TUN 模式实践">
+<meta name="twitter:description" content="给电视盒子、游戏机、智能电视统一走代理的可行方案：OpenWrt 安装 ShellCrash、导入 TK 加速器订阅、开启 TUN 模式的完整步骤与内存占用实测。">
+<meta name="twitter:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/style.css" as="style">
+<link rel="stylesheet" href="assets/style.css?v=1796648178">
+<!-- DNS 预连接：缩短首屏握手 -->
+<link rel="preconnect" href="https://tkspeed.com.cn" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "全家桶方案：OpenWrt 上跑 ShellCrash 的实操记录",
+  "description": "给电视盒子、游戏机、智能电视统一走代理的可行方案：OpenWrt 安装 ShellCrash、导入 TK 加速器订阅、开启 TUN 模式的完整步骤与内存占用实测。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-11-22",
+  "dateModified": "2026-12-06",
+  "author": {
+    "@type": "Organization",
+    "name": "TK 加速器线路组",
+    "url": "https://tkspeed.com.cn/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TK 加速器",
+    "url": "https://tkspeed.com.cn/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tkspeed.com.cn/openwrt-router-global.html"
+  },
+  "image": "https://tkspeed.com.cn/assets/img/route-topology.png",
+  "keywords": "OpenWrt代理,ShellCrash教程,路由器全局代理,TUN模式",
+  "articleSection": "网络加速技术"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://tkspeed.com.cn/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "技术文章",
+      "item": "https://tkspeed.com.cn/blog.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="TK 加速器首页">
+      <img src="assets/icon-192.png" width="34" height="34" alt="TK 加速器标志" fetchpriority="high">
+      <span><b>TK 加速器</b><i>IEPL 专线网络 · tkspeed.com.cn</i></span>
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="nodes.html">节点线路</a></li>
+        <li><a href="latency-review.html">晚高峰实测</a></li>
+        <li><a href="clash-setup.html">Clash 配置</a></li>
+        <li><a href="guides.html">使用教程</a></li>
+        <li><a href="blog.html" class="active">技术文章</a></li>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-hot head-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">注册领取试用</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="展开导航"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="面包屑"><div class="wrap"><a href="index.html">首页</a> <span aria-hidden="true">/</span> <span>技术文章</span></div></nav><section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">技术文章</p>
+    <h1>全家桶方案：OpenWrt 上跑 ShellCrash 的实操记录</h1>
+    <p class="lede">电视盒子、游戏机、智能电视没法装客户端。把它们接到一台跑代理的路由器下面，是唯一的通用解法。代价是性能与维护成本。</p>
+    <div class="tag-row"><span class="tag">路由器</span><span class="tag">OpenWrt</span><span class="tag">全局代理</span></div>
+  </div>
+</section>
+
+<div class="wrap layout">
+  <article class="article">
+    <div class="meta-row">
+      <span>发布于 2026-11-22</span>
+      <span>更新于 2026-12-06</span>
+      <span>阅读约 11 分钟</span>
+      <span>作者：TK 加速器线路组</span>
+    </div>
+    <nav aria-label="本文目录" class="toc"><b>本文目录</b><ol><li><a href="#hardware">硬件门槛：需要多少内存</a></li><li><a href="#install">安装与启动</a></li><li><a href="#import">导入订阅与规则</a></li><li><a href="#tun">TUN 与透明代理的取舍</a></li><li><a href="#bench">实测：吞吐与内存占用</a></li><li><a href="#trouble">常见故障</a></li></ol></nav>
+    
+<p>家里同时有电视盒子、Switch、智能电视的场景，一个一个装客户端不现实。让路由器统一出口，是唯一能把所有设备覆盖起来的方式。这一节记录在一台 512MB 内存的 ARM 软路由上的实际部署过程。</p>
+
+<h2 id="hardware">硬件门槛：需要多少内存</h2>
+<p>跑代理内核的开销比很多人想象的小，但也要看清实际情况：</p>
+<ul>
+<li>256MB 内存：单客户端场景勉强能跑，节点数超过 20 条时内存会吃紧。</li>
+<li>512MB：稳妥下限，能跑内核 + 三十条节点 + 国内 IP 库。</li>
+<li>1GB 以上：可同时跑额外的 DNS 服务与流量统计。</li>
+</ul>
+<p>CPU 影响的是加密吞吐。弱一点的 ARM 芯片在 200Mbps 左右会到顶，如果你有千兆家宽且想跑到满速，需要性能更好的方案或者干脆让终端各自装客户端。</p>
+
+<h2 id="install">安装与启动</h2>
+<p>ShellCrash 是在 OpenWrt 上管理 Clash 内核的一键脚本。SSH 登录路由器后执行安装脚本，按提示选择内核版本（建议选 Meta 内核）与安装位置（推荐放 <code>/etc/storage</code> 或外挂分区，避免重启丢失）。</p>
+<pre><code># 登录路由器
+ssh root@192.168.1.1
+
+# 执行安装脚本（脚本地址以官方仓库为准）
+curl -o /tmp/crash.sh -L 脚本地址
+sh /tmp/crash.sh
+
+# 安装完成后常用命令
+crash          # 打开管理菜单
+crash -h       # 查看帮助</code></pre>
+<p>启动之后要确认三件事：内核进程在跑、DNS 劫持已生效、局域网设备能把 DNS 指到路由器。任何一项没生效，表现都是「连上了但上不了网」。</p>
+
+<h2 id="import">导入订阅与规则</h2>
+<p>在管理菜单里选择「配置文件管理 → 在线订阅」，把 TK 加速器的 Clash 订阅地址粘进去，选择转换格式为 Meta。导入后不要立刻启动，先编辑配置文件，把 <code>mixed-port</code> 改成路由器上不冲突的端口（常见冲突是 7890 被别的插件占用），把 <code>allow-lan</code> 设为 <code>true</code>。</p>
+<p>DNS 部分要特别注意：路由器上运行 Clash 时，本机的 53 端口会被占用，如果路由器本身还开着 dnsmasq 转发，两者会打架。做法是让 dnsmasq 把 DNS 转发到 Clash 的 DNS 端口，而不是两者各自监听 53。</p>
+
+<h2 id="tun">TUN 与透明代理的取舍</h2>
+<div class="tbl-wrap">
+<table>
+<caption>两种接管方式对比</caption>
+<thead><tr><th>方式</th><th>覆盖范围</th><th>性能开销</th><th>兼容性</th><th>配置难度</th></tr></thead>
+<tbody>
+<tr><td>透明代理（iptables 重定向）</td><td>TCP / UDP</td><td>低</td><td>高</td><td>中</td></tr>
+<tr><td>TUN 虚拟网卡</td><td>全部流量</td><td>中</td><td>较高，需要内核支持</td><td>低</td></tr>
+</tbody>
+</table>
+</div>
+<p>我的选择是透明代理，因为它在老设备上的兼容性更好，而且 CPU 占用更低。TUN 的优势是配置简单，一条命令就能起，缺点是部分老内核不支持，或者需要额外装 <code>kmod-tun</code>。</p>
+
+<h2 id="bench">实测：吞吐与内存占用</h2>
+<p>测试环境：ARM Cortex-A53 四核 / 512MB，千兆网口，TK 加速器香港主口。</p>
+<ul>
+<li>单线程下载：峰值 168Mbps，CPU 占用约 62%。</li>
+<li>四线程下载：合计 210Mbps，CPU 接近满载，开始出现延迟抬升。</li>
+<li>内存占用：空闲 78MB，加载 32 条节点后 121MB。</li>
+<li>DNS 解析耗时：局域网设备平均 8 毫秒，与直连运营商 DNS 基本持平。</li>
+</ul>
+<p>结论很清楚：这台设备在 200Mbps 以内很稳，超过就开始成为瓶颈。如果你家宽带是千兆且经常大流量下载，路由器集中代理会拖后腿，这时候更适合在下载机上单独装客户端。</p>
+
+<h2 id="trouble">常见故障</h2>
+<div class="faq">
+<details class="qa" open>
+<summary>局域网设备显示已连接但无法上网</summary>
+<div class="a"><p>多半是 DNS 劫持没生效。检查 dnsmasq 是否还在监听 53 端口，以及 Clash 的 DNS 端口是否与之冲突。改成转发模式后重启 dnsmasq。</p></div>
+</details>
+<details class="qa">
+<summary>Switch / PS5 连不上多人游戏</summary>
+<div class="a"><p>游戏主机需要 UDP 转发与大范围端口。如果路由器只做了 TCP 重定向，NAT 类型会变成严格，影响联机。加 UDP 转发规则，或者对这些设备做直连策略。</p></div>
+</details>
+<details class="qa">
+<summary>重启后配置丢失</summary>
+<div class="a"><p>内核和配置放在了 <code>/tmp</code> 之类的内存分区。迁移到 <code>/etc/storage</code>，并在脚本设置里开启「开机自启」。</p></div>
+</details>
+</div>
+<p>路由器方案适合「设备多、维护一次管很久」的家庭。如果只有一台电脑，直接装 Windows 客户端更省事，配置见 <a href="clash-setup.html">Clash Verge Rev 教程</a>。</p>
+
+    <div class="note info" style="margin-top:34px">
+      <p><strong>关于数据：</strong>文中所有延迟、丢包与带宽数字都来自自有测试机位，采样时间与客户端版本在正文中标注。换城市、换运营商结果会变，复测脚本可直接使用。</p>
+    </div>
+    <p style="margin-top:26px"><a class="btn btn-sea" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取 TK 加速器试用节点</a>
+       <a class="btn btn-line" href="blog.html" style="margin-left:8px">返回文章列表</a></p>
+  </article>
+  <aside class="side">
+    <div class="side-card">
+      <h3>TK 加速器订阅</h3>
+      <p>港日新三地 IEPL 入口，24 条在售线路，晚高峰不限速。</p>
+      <div class="side-stat"><span>香港主口</span><b>28ms</b></div>
+      <div class="side-stat"><span>东京 IPLC</span><b>41ms</b></div>
+      <div class="side-stat"><span>晚高峰丢包</span><b>0.0%</b></div>
+      <p style="margin-top:14px"><a class="btn btn-hot" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">获取订阅地址</a></p>
+    </div>
+    <div class="side-card light">
+      <h3>继续阅读</h3>
+      <ul class="side-links">
+        <li><a href="latency-review.html">晚高峰 12 晚、2160 次采样：TK 加速器真实延迟记录</a></li><li><a href="clash-setup.html">Clash Verge Rev 接入 TK 加速器：六个必改参数与分流规则</a></li><li><a href="shadowrocket-setup.html">小火箭导入 TK 加速器：订阅、规则与断连排查</a></li><li><a href="iplc-vs-relay.html">IEPL、IPLC、公网中转：三条路径到底差在哪一段</a></li><li><a href="node-selection.html">节点不是越多越好：按场景挑线路的四个判据</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">TK 加速器 · tkspeed.com.cn</div>
+      <p>做跨境线路这件事，我们把每一晚的实测数据摊开给你看。本站在售产品为海外网络加速订阅服务，节点覆盖香港、日本、新加坡、美西与欧洲，支持 Clash、Shadowrocket、v2rayN 等主流客户端。</p>
+      <p class="foot-note">测速数据均标注机位与采样时间，换运营商、换城市结果会变，购买前建议先用试用流量自行复测。</p>
+    </div>
+    <div>
+      <h4>线路与实测</h4>
+      <ul>
+        <li><a href="nodes.html">节点线路总览</a></li>
+        <li><a href="latency-review.html">晚高峰延迟实测</a></li>
+        <li><a href="iplc-vs-relay.html">IEPL 与中转对比</a></li>
+        <li><a href="clash-setup.html">Clash 订阅配置</a></li>
+        <li><a href="shadowrocket-setup.html">小火箭节点导入</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>选购与使用</h4>
+      <ul>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+        <li><a href="guides.html">上手教程合集</a></li>
+        <li><a href="blog.html">技术文章</a></li>
+        <li><a href="about.html">关于本站</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>站务</h4>
+      <ul>
+        <li><a href="sitemap.xml">Sitemap</a></li>
+        <li><a href="robots.txt">robots.txt</a></li>
+        <li><a href="terms.html">服务条款</a></li>
+        <li><a href="privacy.html">隐私说明</a></li>
+        <li><a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">用户中心入口</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 tkspeed.com.cn　本站为 TK 加速器的线路记录与技术文档站，所有测速结果来自自有测试机位。</span>
+    <span>最近更新：2026-12-07</span>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="回到页首">↑</button>
+<script src="assets/main.js?v=1796648178" defer></script>
+</body>
+</html>

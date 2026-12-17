@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TK 加速器技术文章｜线路实测、客户端配置与排障记录</title>
+<meta name="description" content="TK 加速器技术文章列表：晚高峰延迟实测、Clash 与路由器配置、DNS 解析排障、订阅安全与带宽估算，全部为自有测试机位的记录。">
+<meta name="keywords" content="机场实测文章,Clash教程,网络排障">
+<meta name="author" content="TK 加速器线路组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0a1e3a">
+<link rel="canonical" href="https://tkspeed.com.cn/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TK 加速器">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="TK 加速器技术文章｜线路实测、客户端配置与排障记录">
+<meta property="og:description" content="TK 加速器技术文章列表：晚高峰延迟实测、Clash 与路由器配置、DNS 解析排障、订阅安全与带宽估算，全部为自有测试机位的记录。">
+<meta property="og:url" content="https://tkspeed.com.cn/blog.html">
+<meta property="og:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TK 加速器技术文章｜线路实测、客户端配置与排障记录">
+<meta name="twitter:description" content="TK 加速器技术文章列表：晚高峰延迟实测、Clash 与路由器配置、DNS 解析排障、订阅安全与带宽估算，全部为自有测试机位的记录。">
+<meta name="twitter:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/style.css" as="style">
+<link rel="stylesheet" href="assets/style.css?v=1796648178">
+<!-- DNS 预连接：缩短首屏握手 -->
+<link rel="preconnect" href="https://tkspeed.com.cn" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "TK 加速器技术文章",
+  "url": "https://tkspeed.com.cn/blog.html",
+  "inLanguage": "zh-CN",
+  "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "晚高峰 12 晚、2160 次采样：TK 加速器真实延迟记录",
+      "url": "https://tkspeed.com.cn/latency-review.html",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Clash Verge Rev 接入 TK 加速器：六个必改参数与分流规则",
+      "url": "https://tkspeed.com.cn/clash-setup.html",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "小火箭导入 TK 加速器：订阅、规则与断连排查",
+      "url": "https://tkspeed.com.cn/shadowrocket-setup.html",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "IEPL、IPLC、公网中转：三条路径到底差在哪一段",
+      "url": "https://tkspeed.com.cn/iplc-vs-relay.html",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "节点不是越多越好：按场景挑线路的四个判据",
+      "url": "https://tkspeed.com.cn/node-selection.html",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "8K 视频压力测试：单次峰值 70Mbps 下谁先转圈",
+      "url": "https://tkspeed.com.cn/streaming-8k-test.html",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "卡顿的四种成因：延迟、抖动、丢包、带宽",
+      "url": "https://tkspeed.com.cn/network-basics-explained.html",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "出差在外：热点、酒店 Wi-Fi 与加速器的配合方式",
+      "url": "https://tkspeed.com.cn/mobile-hotspot-work.html",
+      "datePublished": "2026-11-26",
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "解析对了，路才通：DNS 泄漏、污染与缓存三件事",
+      "url": "https://tkspeed.com.cn/dns-leak-and-pollution.html",
+      "datePublished": "2026-11-24",
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "全家桶方案：OpenWrt 上跑 ShellCrash 的实操记录",
+      "url": "https://tkspeed.com.cn/openwrt-router-global.html",
+      "datePublished": "2026-11-22",
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "一条链接等于一份账号：订阅该怎样保管",
+      "url": "https://tkspeed.com.cn/subscription-hygiene.html",
+      "datePublished": "2026-11-20",
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "别按「够不够用」猜：用三个参数倒推带宽",
+      "url": "https://tkspeed.com.cn/bandwidth-plan-sizing.html",
+      "datePublished": "2026-11-18",
+      "dateModified": "2026-12-06"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="TK 加速器首页">
+      <img src="assets/icon-192.png" width="34" height="34" alt="TK 加速器标志" fetchpriority="high">
+      <span><b>TK 加速器</b><i>IEPL 专线网络 · tkspeed.com.cn</i></span>
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="nodes.html">节点线路</a></li>
+        <li><a href="latency-review.html">晚高峰实测</a></li>
+        <li><a href="clash-setup.html">Clash 配置</a></li>
+        <li><a href="guides.html">使用教程</a></li>
+        <li><a href="blog.html" class="active">技术文章</a></li>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-hot head-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">注册领取试用</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="展开导航"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="面包屑"><div class="wrap"><a href="index.html">首页</a> <span aria-hidden="true">/</span> <span>技术文章</span></div></nav><section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">技术文章</p>
+    <h1>全部 12 篇：能复现的实验记录</h1>
+    <p class="lede">每篇都标注机位、客户端版本与采样时间，配的脚本可以直接跑。数据对不上，欢迎按页面里的方法自行复测。</p>
+    <div class="tag-row"><span class="tag">实测数据</span><span class="tag">配置教程</span><span class="tag">排障</span></div>
+  </div>
+</section>
+<section class="section"><div class="wrap"><ul class="post-list"><li class="post-item">
+        <div class="post-thumb"><img src="assets/img/latency-hourly.png" width="480" height="320" alt="TK 加速器晚高峰 18:00 至 00:00 三条线路延迟对照曲线" loading="lazy"></div>
+        <div>
+          <h2><a href="latency-review.html">晚高峰 12 晚、2160 次采样：TK 加速器真实延迟记录</a></h2>
+          <p>上海电信 1000M 机位，2026-11-24 至 12-05 连续 12 晚 21:00-23:00 对 TK 加速器 24 条线路做 RTT、丢包、抖动采样，附逐日表格与判读方法。</p>
+          <div class="post-tags"><span>2026-12-06</span><span>阅读约 12 分钟</span><span>实测数据</span><span>IEPL</span><span>晚高峰</span></div>
+        </div>
+      </li>
+      <li class="post-item">
+        <div class="post-thumb"><img src="assets/img/config-preview.png" width="480" height="320" alt="Clash Verge Rev 配置文件中 mixed-port、proxy-groups 与 rules 段落写法" loading="lazy"></div>
+        <div>
+          <h3><a href="clash-setup.html">Clash Verge Rev 接入 TK 加速器：六个必改参数与分流规则</a></h3>
+          <p>从导入订阅、改 DNS 到配置 url-test 测速组和四条分流规则，逐步说明 Clash Verge Rev 1.7 接入 TK 加速器的做法，并列出新手最常见的五个配置错误。</p>
+          <div class="post-tags"><span>2026-12-05</span><span>阅读约 11 分钟</span><span>Clash</span><span>配置教程</span><span>客户端</span></div>
+        </div>
+      </li>
+      <li class="post-item">
+        <div class="post-thumb"><img src="assets/img/routing-map.png" width="480" height="320" alt="Shadowrocket 小火箭分流规则与策略组示意图" loading="lazy"></div>
+        <div>
+          <h3><a href="shadowrocket-setup.html">小火箭导入 TK 加速器：订阅、规则与断连排查</a></h3>
+          <p>iOS 端 Shadowrocket 从零接入 TK 加速器：订阅类型选择、节点测速、三分流规则写法、iOS 15 以上需要关闭的两个系统开关，以及订阅拉取失败的四种原因。</p>
+          <div class="post-tags"><span>2026-12-04</span><span>阅读约 9 分钟</span><span>Shadowrocket</span><span>iOS</span><span>配置教程</span></div>
+        </div>
+      </li>
+      <li class="post-item">
+        <div class="post-thumb"><img src="assets/img/route-topology.png" width="480" height="320" alt="TK 加速器跨境链路拓扑：用户终端经国内入口、IEPL 内网到海外落地" loading="lazy"></div>
+        <div>
+          <h3><a href="iplc-vs-relay.html">IEPL、IPLC、公网中转：三条路径到底差在哪一段</a></h3>
+          <p>把用户的网络包从家宽送到海外服务器，三条常见路径在拥塞、成本、延迟上的差别逐段拆解，附 TK 加速器同机位三线对照数据与选型建议。</p>
+          <div class="post-tags"><span>2026-12-02</span><span>阅读约 10 分钟</span><span>线路原理</span><span>IEPL</span><span>IPLC</span></div>
+        </div>
+      </li>
+      <li class="post-item">
+        <div class="post-thumb"><img src="assets/img/streaming-bitrate.png" width="480" height="320" alt="8K 视频播放瞬时码率采样柱状图，峰值区间标注 50Mbps 流畅线" loading="lazy"></div>
+        <div>
+          <h3><a href="node-selection.html">节点不是越多越好：按场景挑线路的四个判据</a></h3>
+          <p>同一份订阅里二三十条节点，实际常用不过四五条。按延迟、流媒体落地、AI 服务、联机游戏四类场景给出香港、东京、新加坡、美西节点的选择逻辑与实测数字。</p>
+          <div class="post-tags"><span>2026-12-01</span><span>阅读约 9 分钟</span><span>节点</span><span>选型</span><span>流媒体</span></div>
+        </div>
+      </li>
+      <li class="post-item">
+        <div class="post-thumb"><img src="assets/img/streaming-bitrate.png" width="480" height="320" alt="8K 视频瞬时码率采样，蓝色柱为常规区间，橙色柱为高于 62Mbps 的峰值" loading="lazy"></div>
+        <div>
+          <h3><a href="streaming-8k-test.html">8K 视频压力测试：单次峰值 70Mbps 下谁先转圈</a></h3>
+          <p>在 1000M 家宽下用三条线路对照播放 8K AV1 视频 40 分钟，记录瞬时码率、首帧时间、缓冲中断次数与码率回落区间，给出看 4K 与 8K 分别需要多少带宽。</p>
+          <div class="post-tags"><span>2026-11-30</span><span>阅读约 8 分钟</span><span>实测数据</span><span>流媒体</span><span>带宽</span></div>
+        </div>
+      </li>
+      <li class="post-item">
+        <div class="post-thumb"><img src="assets/img/latency-hourly.png" width="480" height="320" alt="延迟与丢包随时间变化的对照曲线" loading="lazy"></div>
+        <div>
+          <h3><a href="network-basics-explained.html">卡顿的四种成因：延迟、抖动、丢包、带宽</a></h3>
+          <p>同样是「网卡」，延迟高、抖动大、丢包多、带宽不足的成因和表现完全不同。用四个指标把一次真实的卡顿定位到具体环节，附排查命令。</p>
+          <div class="post-tags"><span>2026-11-28</span><span>阅读约 10 分钟</span><span>网络基础</span><span>排查</span></div>
+        </div>
+      </li>
+      <li class="post-item">
+        <div class="post-thumb"><img src="assets/img/overview-dashboard.png" width="480" height="320" alt="TK 加速器控制台线路列表与吞吐示意" loading="lazy"></div>
+        <div>
+          <h3><a href="mobile-hotspot-work.html">出差在外：热点、酒店 Wi-Fi 与加速器的配合方式</a></h3>
+          <p>手机热点与酒店 Wi-Fi 环境下使用加速器的实际方案：运营商 CGNAT 对订阅导入的影响、热点带宽估算、公共 Wi-Fi 的 802.1X 认证冲突与中转方案。</p>
+          <div class="post-tags"><span>2026-11-26</span><span>阅读约 8 分钟</span><span>移动办公</span><span>热点</span><span>场景</span></div>
+        </div>
+      </li>
+      <li class="post-item">
+        <div class="post-thumb"><img src="assets/img/routing-map.png" width="480" height="320" alt="请求分流与域名解析路径示意" loading="lazy"></div>
+        <div>
+          <h3><a href="dns-leak-and-pollution.html">解析对了，路才通：DNS 泄漏、污染与缓存三件事</a></h3>
+          <p>代理配好之后仍然打不开的常见原因在 DNS 层。从 DNS 泄漏检测、运营商污染、缓存不一致三个角度给出诊断命令与 Clash、小火箭两侧的修正方式。</p>
+          <div class="post-tags"><span>2026-11-24</span><span>阅读约 9 分钟</span><span>DNS</span><span>排查</span><span>配置</span></div>
+        </div>
+      </li>
+      <li class="post-item">
+        <div class="post-thumb"><img src="assets/img/route-topology.png" width="480" height="320" alt="路由器作为局域网出口的链路拓扑示意" loading="lazy"></div>
+        <div>
+          <h3><a href="openwrt-router-global.html">全家桶方案：OpenWrt 上跑 ShellCrash 的实操记录</a></h3>
+          <p>给电视盒子、游戏机、智能电视统一走代理的可行方案：OpenWrt 安装 ShellCrash、导入 TK 加速器订阅、开启 TUN 模式的完整步骤与内存占用实测。</p>
+          <div class="post-tags"><span>2026-11-22</span><span>阅读约 11 分钟</span><span>路由器</span><span>OpenWrt</span><span>全局代理</span></div>
+        </div>
+      </li>
+      <li class="post-item">
+        <div class="post-thumb"><img src="assets/img/config-preview.png" width="480" height="320" alt="配置文件中订阅相关字段示意" loading="lazy"></div>
+        <div>
+          <h3><a href="subscription-hygiene.html">一条链接等于一份账号：订阅该怎样保管</a></h3>
+          <p>机场订阅链接本质上等同于账号凭证。讲清链接泄露后的实际风险、订阅限频的触发条件、公共在线转换工具的数据流向，以及更换链接的标准操作。</p>
+          <div class="post-tags"><span>2026-11-20</span><span>阅读约 7 分钟</span><span>安全</span><span>订阅</span><span>运维</span></div>
+        </div>
+      </li>
+      <li class="post-item">
+        <div class="post-thumb"><img src="assets/img/overview-dashboard.png" width="480" height="320" alt="控制台吞吐柱状图与线路状态" loading="lazy"></div>
+        <div>
+          <h3><a href="bandwidth-plan-sizing.html">别按「够不够用」猜：用三个参数倒推带宽</a></h3>
+          <p>从设备数量、峰值并发、单流媒体码率三个参数反推所需带宽，给出 1 台、3 台、全屋场景的配置建议，并解释为什么标称带宽和实际体感差距很大。</p>
+          <div class="post-tags"><span>2026-11-18</span><span>阅读约 8 分钟</span><span>带宽</span><span>套餐</span><span>选购</span></div>
+        </div>
+      </li></ul></div></section></main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">TK 加速器 · tkspeed.com.cn</div>
+      <p>做跨境线路这件事，我们把每一晚的实测数据摊开给你看。本站在售产品为海外网络加速订阅服务，节点覆盖香港、日本、新加坡、美西与欧洲，支持 Clash、Shadowrocket、v2rayN 等主流客户端。</p>
+      <p class="foot-note">测速数据均标注机位与采样时间，换运营商、换城市结果会变，购买前建议先用试用流量自行复测。</p>
+    </div>
+    <div>
+      <h4>线路与实测</h4>
+      <ul>
+        <li><a href="nodes.html">节点线路总览</a></li>
+        <li><a href="latency-review.html">晚高峰延迟实测</a></li>
+        <li><a href="iplc-vs-relay.html">IEPL 与中转对比</a></li>
+        <li><a href="clash-setup.html">Clash 订阅配置</a></li>
+        <li><a href="shadowrocket-setup.html">小火箭节点导入</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>选购与使用</h4>
+      <ul>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+        <li><a href="guides.html">上手教程合集</a></li>
+        <li><a href="blog.html">技术文章</a></li>
+        <li><a href="about.html">关于本站</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>站务</h4>
+      <ul>
+        <li><a href="sitemap.xml">Sitemap</a></li>
+        <li><a href="robots.txt">robots.txt</a></li>
+        <li><a href="terms.html">服务条款</a></li>
+        <li><a href="privacy.html">隐私说明</a></li>
+        <li><a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">用户中心入口</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 tkspeed.com.cn　本站为 TK 加速器的线路记录与技术文档站，所有测速结果来自自有测试机位。</span>
+    <span>最近更新：2026-12-07</span>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="回到页首">↑</button>
+<script src="assets/main.js?v=1796648178" defer></script>
+</body>
+</html>

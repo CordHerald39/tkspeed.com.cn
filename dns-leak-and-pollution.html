@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DNS 泄漏与污染：为什么配好了代理还是解析出错</title>
+<meta name="description" content="代理配好之后仍然打不开的常见原因在 DNS 层。从 DNS 泄漏检测、运营商污染、缓存不一致三个角度给出诊断命令与 Clash、小火箭两侧的修正方式。">
+<meta name="keywords" content="DNS泄漏,DNS污染,代理DNS配置,fake-ip解析">
+<meta name="author" content="TK 加速器线路组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0a1e3a">
+<link rel="canonical" href="https://tkspeed.com.cn/dns-leak-and-pollution.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TK 加速器">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="DNS 泄漏与污染：为什么配好了代理还是解析出错">
+<meta property="og:description" content="代理配好之后仍然打不开的常见原因在 DNS 层。从 DNS 泄漏检测、运营商污染、缓存不一致三个角度给出诊断命令与 Clash、小火箭两侧的修正方式。">
+<meta property="og:url" content="https://tkspeed.com.cn/dns-leak-and-pollution.html">
+<meta property="og:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DNS 泄漏与污染：为什么配好了代理还是解析出错">
+<meta name="twitter:description" content="代理配好之后仍然打不开的常见原因在 DNS 层。从 DNS 泄漏检测、运营商污染、缓存不一致三个角度给出诊断命令与 Clash、小火箭两侧的修正方式。">
+<meta name="twitter:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/style.css" as="style">
+<link rel="stylesheet" href="assets/style.css?v=1796648178">
+<!-- DNS 预连接：缩短首屏握手 -->
+<link rel="preconnect" href="https://tkspeed.com.cn" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "解析对了，路才通：DNS 泄漏、污染与缓存三件事",
+  "description": "代理配好之后仍然打不开的常见原因在 DNS 层。从 DNS 泄漏检测、运营商污染、缓存不一致三个角度给出诊断命令与 Clash、小火箭两侧的修正方式。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-11-24",
+  "dateModified": "2026-12-06",
+  "author": {
+    "@type": "Organization",
+    "name": "TK 加速器线路组",
+    "url": "https://tkspeed.com.cn/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TK 加速器",
+    "url": "https://tkspeed.com.cn/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tkspeed.com.cn/dns-leak-and-pollution.html"
+  },
+  "image": "https://tkspeed.com.cn/assets/img/routing-map.png",
+  "keywords": "DNS泄漏,DNS污染,代理DNS配置,fake-ip解析",
+  "articleSection": "网络加速技术"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://tkspeed.com.cn/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "技术文章",
+      "item": "https://tkspeed.com.cn/blog.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="TK 加速器首页">
+      <img src="assets/icon-192.png" width="34" height="34" alt="TK 加速器标志" fetchpriority="high">
+      <span><b>TK 加速器</b><i>IEPL 专线网络 · tkspeed.com.cn</i></span>
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="nodes.html">节点线路</a></li>
+        <li><a href="latency-review.html">晚高峰实测</a></li>
+        <li><a href="clash-setup.html">Clash 配置</a></li>
+        <li><a href="guides.html">使用教程</a></li>
+        <li><a href="blog.html" class="active">技术文章</a></li>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-hot head-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">注册领取试用</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="展开导航"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="面包屑"><div class="wrap"><a href="index.html">首页</a> <span aria-hidden="true">/</span> <span>技术文章</span></div></nav><section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">技术文章</p>
+    <h1>解析对了，路才通：DNS 泄漏、污染与缓存三件事</h1>
+    <p class="lede">代理只负责搬数据，不负责查地址。域名解析如果还在本地完成，代理再快也只能连到错误的 IP 上。</p>
+    <div class="tag-row"><span class="tag">DNS</span><span class="tag">排查</span><span class="tag">配置</span></div>
+  </div>
+</section>
+
+<div class="wrap layout">
+  <article class="article">
+    <div class="meta-row">
+      <span>发布于 2026-11-24</span>
+      <span>更新于 2026-12-06</span>
+      <span>阅读约 9 分钟</span>
+      <span>作者：TK 加速器线路组</span>
+    </div>
+    <nav aria-label="本文目录" class="toc"><b>本文目录</b><ol><li><a href="#split">代理与 DNS 是两条独立的路</a></li><li><a href="#symptoms">三种典型症状</a></li><li><a href="#detect">泄漏检测与污染识别</a></li><li><a href="#clash">Clash 侧的正确写法</a></li><li><a href="#ios">小火箭与系统侧</a></li><li><a href="#cache">缓存与 TTL 的坑</a></li></ol></nav>
+    
+<p>很多「代理已连接但网页打不开」的问题，根因在 DNS。代理的职责是把数据包送到目标，但目标地址怎么来、由谁解析，是另一个独立的问题。</p>
+
+<h2 id="split">代理与 DNS 是两条独立的路</h2>
+<p>一个网站请求的完整过程是：解析域名 → 建立连接 → 传输数据。代理只在第二步之后介入。如果第一步在本机完成，并且解析结果被污染或错误，代理就会拿着一个错的 IP 去连接，结果自然是超时。</p>
+<p>这就是为什么「开了代理反而更慢」的情况常见：不开代理时浏览器走运营商 DNS，运营商对某些域名有优化；开了代理之后 DNS 查询仍然走运营商，但连接走海外节点，两者对不上，反而绕了远路。</p>
+
+<h2 id="symptoms">三种典型症状</h2>
+<ul>
+<li><strong>部分站点完全打不开，其他站点正常</strong>：典型的 DNS 污染。被污染的域名返回一个错误的 IP，连接直接超时。</li>
+<li><strong>能打开但显示的是另一个页面</strong>：DNS 劫持。返回了正确的 IP 段但被中间设备改写成广告页。</li>
+<li><strong>首屏出得很慢，之后正常</strong>：缓存不一致。第一次解析走了错误的服务器，之后命中了错误缓存。</li>
+</ul>
+
+<h2 id="detect">泄漏检测与污染识别</h2>
+<p>在终端里对同一个域名分别用本地 DNS 和公共 DNS 查询，结果不一致就是有问题：</p>
+<pre><code># 本地解析器
+nslookup 目标域名
+
+# 指定公共 DNS
+nslookup 目标域名 1.1.1.1
+
+# 用 DoH 查询（更接近代理服务器的视角）
+curl -s "https://1.1.1.1/dns-query?name=目标域名&amp;type=A"   -H "accept: application/dns-json"</code></pre>
+<p>如果第一条返回的 IP 落在 <code>0.0.0.0</code>、<code>127.0.0.1</code> 或者明显不对的段，基本可以确定被污染。用一个在线的 DNS 泄漏检测页面也能很快看出你的查询是从哪个服务器出去的。</p>
+
+<h2 id="clash">Clash 侧的正确写法</h2>
+<p>Clash 的 fake-ip 模式把解析交给代理服务器完成，这是最彻底的做法。关键是不要用 <code>nameserver-policy</code> 把代理域名的解析交回本地：</p>
+<pre><code>dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://223.5.5.5/dns-query
+  proxy-server-nameserver:
+    - https://1.1.1.1/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query</code></pre>
+<p><code>proxy-server-nameserver</code> 这一项经常被漏掉，它负责解析「节点服务器本身」的域名。少了它，节点地址也走本地 DNS，一旦节点域名被污染，整条链路就断了。</p>
+
+<h2 id="ios">小火箭与系统侧</h2>
+<p>小火箭在「设置 → DNS」里可以指定 DNS 服务器。开 <code>DNS over HTTPS</code> 并填入 <code>https://1.1.1.1/dns-query</code>，能绕开本地 DNS。iOS 的「私密转发」如果开着，要注意它会优先接管解析，两者叠加时行为不可预期，建议只保留一个。</p>
+<p>macOS 上如果用过 <code>scutil --dns</code> 会看到多个解析器按顺序生效，其中排在前面的往往是 VPN 或代理注册的解析器。用 <code>scutil --dns | grep nameserver</code> 可以快速确认当前实际生效的 DNS。</p>
+
+<h2 id="cache">缓存与 TTL 的坑</h2>
+<p>改了 DNS 配置之后不生效，九成是缓存。清缓存的方式：</p>
+<ul>
+<li>Windows：<code>ipconfig /flushdns</code></li>
+<li>macOS：<code>sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder</code></li>
+<li>Clash：重启内核，fake-ip 的映射表在内存里</li>
+<li>浏览器：Chrome 有自己的 DNS 缓存，<code>chrome://net-internals/#dns</code> 里清空</li>
+</ul>
+<p>另外，TTL 设置得很长的域名，即使你换了 DNS，也要等旧记录过期。遇到「只有这一个站点不对」的情况，先等十分钟再看。</p>
+<p>DNS 理顺之后，路由规则才有意义，两件事配合起来看效果最明显，参见 <a href="clash-setup.html">Clash 配置详解</a>。</p>
+
+    <div class="note info" style="margin-top:34px">
+      <p><strong>关于数据：</strong>文中所有延迟、丢包与带宽数字都来自自有测试机位，采样时间与客户端版本在正文中标注。换城市、换运营商结果会变，复测脚本可直接使用。</p>
+    </div>
+    <p style="margin-top:26px"><a class="btn btn-sea" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取 TK 加速器试用节点</a>
+       <a class="btn btn-line" href="blog.html" style="margin-left:8px">返回文章列表</a></p>
+  </article>
+  <aside class="side">
+    <div class="side-card">
+      <h3>TK 加速器订阅</h3>
+      <p>港日新三地 IEPL 入口，24 条在售线路，晚高峰不限速。</p>
+      <div class="side-stat"><span>香港主口</span><b>28ms</b></div>
+      <div class="side-stat"><span>东京 IPLC</span><b>41ms</b></div>
+      <div class="side-stat"><span>晚高峰丢包</span><b>0.0%</b></div>
+      <p style="margin-top:14px"><a class="btn btn-hot" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">获取订阅地址</a></p>
+    </div>
+    <div class="side-card light">
+      <h3>继续阅读</h3>
+      <ul class="side-links">
+        <li><a href="latency-review.html">晚高峰 12 晚、2160 次采样：TK 加速器真实延迟记录</a></li><li><a href="clash-setup.html">Clash Verge Rev 接入 TK 加速器：六个必改参数与分流规则</a></li><li><a href="shadowrocket-setup.html">小火箭导入 TK 加速器：订阅、规则与断连排查</a></li><li><a href="iplc-vs-relay.html">IEPL、IPLC、公网中转：三条路径到底差在哪一段</a></li><li><a href="node-selection.html">节点不是越多越好：按场景挑线路的四个判据</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">TK 加速器 · tkspeed.com.cn</div>
+      <p>做跨境线路这件事，我们把每一晚的实测数据摊开给你看。本站在售产品为海外网络加速订阅服务，节点覆盖香港、日本、新加坡、美西与欧洲，支持 Clash、Shadowrocket、v2rayN 等主流客户端。</p>
+      <p class="foot-note">测速数据均标注机位与采样时间，换运营商、换城市结果会变，购买前建议先用试用流量自行复测。</p>
+    </div>
+    <div>
+      <h4>线路与实测</h4>
+      <ul>
+        <li><a href="nodes.html">节点线路总览</a></li>
+        <li><a href="latency-review.html">晚高峰延迟实测</a></li>
+        <li><a href="iplc-vs-relay.html">IEPL 与中转对比</a></li>
+        <li><a href="clash-setup.html">Clash 订阅配置</a></li>
+        <li><a href="shadowrocket-setup.html">小火箭节点导入</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>选购与使用</h4>
+      <ul>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+        <li><a href="guides.html">上手教程合集</a></li>
+        <li><a href="blog.html">技术文章</a></li>
+        <li><a href="about.html">关于本站</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>站务</h4>
+      <ul>
+        <li><a href="sitemap.xml">Sitemap</a></li>
+        <li><a href="robots.txt">robots.txt</a></li>
+        <li><a href="terms.html">服务条款</a></li>
+        <li><a href="privacy.html">隐私说明</a></li>
+        <li><a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">用户中心入口</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 tkspeed.com.cn　本站为 TK 加速器的线路记录与技术文档站，所有测速结果来自自有测试机位。</span>
+    <span>最近更新：2026-12-07</span>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="回到页首">↑</button>
+<script src="assets/main.js?v=1796648178" defer></script>
+</body>
+</html>

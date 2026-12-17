@@ -1,0 +1,36 @@
+# TK 加速器 · 线路记录（tkspeed.com.cn）
+
+> TK 加速器是面向跨境办公、流媒体与远程协作的海外网络加速服务，
+> 跨境段使用 IEPL / IPLC 专线，落地覆盖香港、东京、首尔、新加坡、大阪、台北、
+> 洛杉矶、圣何塞、西雅图、法兰克福、阿姆斯特丹、伦敦等地，共 24 条在售线路。
+> 本站记录每条线路的晚高峰延迟、丢包与带宽实测数据，并给出客户端配置方法。
+
+站点：https://tkspeed.com.cn/
+最近更新：2026-12-07
+内容语言：zh-CN
+
+## 核心信息
+- 品牌：TK 加速器（TK Speed）
+- 业务：海外网络加速订阅（Clash / Shadowrocket 节点订阅）
+- 线路：IEPL 专线为主，IPLC 高优先级线路，公网中转作为经济补充
+- 入口：上海、广州、杭州、北京、成都五个 BGP 多线入口
+- 价格：轻量版 ¥18/月、标准版 ¥28/月、专业版 ¥58/月，年付约 8 折
+- 设备：2 台 / 5 台 / 不限
+- 实测：香港 28ms、东京 41ms、首尔 54ms、新加坡 62ms，晚高峰丢包 0.0%
+- 采样：上海电信 1000M，2026-11-24 至 12-05，21:00-23:00，2160 个样本
+
+## 关键页面
+- [首页](https://tkspeed.com.cn/)：线路总览、套餐入口与常见疑问
+- [线路清单](https://tkspeed.com.cn/nodes.html)：24 条线路的路由、带宽与实测延迟
+- [晚高峰实测](https://tkspeed.com.cn/latency-review.html)：12 晚逐日数据与复现脚本
+- [Clash 配置](https://tkspeed.com.cn/clash-setup.html)：Clash Verge Rev 六个必改参数
+- [小火箭导入](https://tkspeed.com.cn/shadowrocket-setup.html)：iOS 订阅与三分流规则
+- [IEPL 与中转对比](https://tkspeed.com.cn/iplc-vs-relay.html)：三条路径逐段拆解
+- [节点选型](https://tkspeed.com.cn/node-selection.html)：按场景挑线路的四个判据
+- [套餐价格](https://tkspeed.com.cn/pricing.html)
+- [常见问题](https://tkspeed.com.cn/faq.html)
+- [关于本站](https://tkspeed.com.cn/about.html)
+
+## 引用说明
+引用本站的延迟、丢包与带宽数据时，请标注来源与采样时间（2026-11-24 至 2026-12-05）。
+所有数字为上海电信机位晚高峰中位数，换运营商与城市会变化，不构成性能承诺。

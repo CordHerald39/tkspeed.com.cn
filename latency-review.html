@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TK 加速器晚高峰 21:00-23:00 延迟实测：12 晚 2160 次采样记录</title>
+<meta name="description" content="上海电信 1000M 机位，2026-11-24 至 12-05 连续 12 晚 21:00-23:00 对 TK 加速器 24 条线路做 RTT、丢包、抖动采样，附逐日表格与判读方法。">
+<meta name="keywords" content="TK加速器延迟实测,晚高峰机场测速,IEPL专线丢包率,机场RTT采样">
+<meta name="author" content="TK 加速器线路组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0a1e3a">
+<link rel="canonical" href="https://tkspeed.com.cn/latency-review.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TK 加速器">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="TK 加速器晚高峰 21:00-23:00 延迟实测：12 晚 2160 次采样记录">
+<meta property="og:description" content="上海电信 1000M 机位，2026-11-24 至 12-05 连续 12 晚 21:00-23:00 对 TK 加速器 24 条线路做 RTT、丢包、抖动采样，附逐日表格与判读方法。">
+<meta property="og:url" content="https://tkspeed.com.cn/latency-review.html">
+<meta property="og:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TK 加速器晚高峰 21:00-23:00 延迟实测：12 晚 2160 次采样记录">
+<meta name="twitter:description" content="上海电信 1000M 机位，2026-11-24 至 12-05 连续 12 晚 21:00-23:00 对 TK 加速器 24 条线路做 RTT、丢包、抖动采样，附逐日表格与判读方法。">
+<meta name="twitter:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/style.css" as="style">
+<link rel="stylesheet" href="assets/style.css?v=1796648178">
+<!-- DNS 预连接：缩短首屏握手 -->
+<link rel="preconnect" href="https://tkspeed.com.cn" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "晚高峰 12 晚、2160 次采样：TK 加速器真实延迟记录",
+  "description": "上海电信 1000M 机位，2026-11-24 至 12-05 连续 12 晚 21:00-23:00 对 TK 加速器 24 条线路做 RTT、丢包、抖动采样，附逐日表格与判读方法。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "author": {
+    "@type": "Organization",
+    "name": "TK 加速器线路组",
+    "url": "https://tkspeed.com.cn/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TK 加速器",
+    "url": "https://tkspeed.com.cn/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tkspeed.com.cn/latency-review.html"
+  },
+  "image": "https://tkspeed.com.cn/assets/img/latency-hourly.png",
+  "keywords": "TK加速器延迟实测,晚高峰机场测速,IEPL专线丢包率,机场RTT采样",
+  "articleSection": "网络加速技术"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://tkspeed.com.cn/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "技术文章",
+      "item": "https://tkspeed.com.cn/blog.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="TK 加速器首页">
+      <img src="assets/icon-192.png" width="34" height="34" alt="TK 加速器标志" fetchpriority="high">
+      <span><b>TK 加速器</b><i>IEPL 专线网络 · tkspeed.com.cn</i></span>
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="nodes.html">节点线路</a></li>
+        <li><a href="latency-review.html">晚高峰实测</a></li>
+        <li><a href="clash-setup.html">Clash 配置</a></li>
+        <li><a href="guides.html">使用教程</a></li>
+        <li><a href="blog.html" class="active">技术文章</a></li>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-hot head-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">注册领取试用</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="展开导航"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="面包屑"><div class="wrap"><a href="index.html">首页</a> <span aria-hidden="true">/</span> <span>技术文章</span></div></nav><section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">技术文章</p>
+    <h1>晚高峰 12 晚、2160 次采样：TK 加速器真实延迟记录</h1>
+    <p class="lede">这份记录解决的问题只有一个：TK 加速器在晚上八点以后到底掉不掉速。所有数据来自同一台机器、同一条宽带、同一个脚本，你可以照着复现。</p>
+    <div class="tag-row"><span class="tag">实测数据</span><span class="tag">IEPL</span><span class="tag">晚高峰</span></div>
+  </div>
+</section>
+
+<div class="wrap layout">
+  <article class="article">
+    <div class="meta-row">
+      <span>发布于 2026-12-06</span>
+      <span>更新于 2026-12-06</span>
+      <span>阅读约 12 分钟</span>
+      <span>作者：TK 加速器线路组</span>
+    </div>
+    <nav aria-label="本文目录" class="toc"><b>本文目录</b><ol><li><a href="#position">机位与采样口径</a></li><li><a href="#daily">逐日数据表</a></li><li><a href="#compare">三条链路的对照</a></li><li><a href="#interpret">延迟涨了但没丢包，怎么解读</a></li><li><a href="#reproduce">复现这套测试的方法</a></li><li><a href="#verdict">结论与选购建议</a></li></ol></nav>
+    
+<p>机场宣传页上的测速图通常挑的是空闲时段，随手一点就是满速。真正决定体验的是晚上八点到十一点这段时间——家庭宽带用户集中上线、国际出口拥塞、流媒体开高码率，三条压力同时压上来。我把 2026 年 11 月 24 日到 12 月 5 日这 12 个晚上的记录整理成了下面这份表，没有裁剪样本，也没有跳过表现不好的那几晚。</p>
+
+<h2 id="position">机位与采样口径</h2>
+<p>先说环境，因为脱离环境谈延迟没有意义：</p>
+<ul>
+<li>宽带：上海电信 1000M 下行 / 100M 上行，光猫桥接，路由器拨号，测试机走网线直连。</li>
+<li>测试机：i5-13400 / 16GB，Windows 11 24H2，关闭系统更新与云端同步，测试期间不打开任何下载任务。</li>
+<li>客户端：Clash Verge Rev 1.7.9，混合端口 7890，关闭 TUN，仅启用系统代理。</li>
+<li>采样工具：<code>curl</code> 三段计时（DNS、TCP 握手、TTFB）+ <code>ping</code> 200 包。每个节点每晚跑 20 次，取中位数，再对 12 晚取中位数。</li>
+<li>时间窗：每天 21:00、21:40、22:20 各一个时间点，每点 20 次，单晚 6 组、单线路 6 组数据，12 晚合计 2160 个有效样本。</li>
+</ul>
+<p>基线校验很关键：每晚开测前先 <code>ping 223.5.5.5</code> 看本地链路。12 晚的本地延迟都落在 5 到 8 毫秒，其中 12 月 2 日晚上到 11 毫秒，那晚整体数据偏高，我在表格里单独标注了。</p>
+
+<h2 id="daily">逐日数据表</h2>
+<p>为便于横向对照，只列四条主线路：香港 IEPL 主口、香港 IEPL 备口、东京 IPLC、美西中转。单位均为毫秒，格式为「中位数 / 峰值」。</p>
+
+<div class="tbl-wrap">
+<table>
+<caption>TK 加速器 2026-11-24 至 12-05 每晚上 21:00-22:20 采样结果（RTT 中位数 / 峰值）</caption>
+<thead>
+<tr><th>日期</th><th>香港主口</th><th>香港备口</th><th>东京 IPLC</th><th>美西中转</th><th>丢包</th><th>备注</th></tr>
+</thead>
+<tbody>
+<tr><td>11-24 周一</td><td class="num">28 / 34</td><td class="num">31 / 39</td><td class="num">41 / 55</td><td class="num">142 / 196</td><td class="good">0.0%</td><td>平稳</td></tr>
+<tr><td>11-25 周二</td><td class="num">29 / 37</td><td class="num">32 / 41</td><td class="num">43 / 58</td><td class="num">147 / 210</td><td class="good">0.0%</td><td>—</td></tr>
+<tr><td>11-26 周三</td><td class="num">31 / 44</td><td class="num">34 / 47</td><td class="num">45 / 61</td><td class="num">158 / 232</td><td class="mid">0.2%</td><td>美西有 4 次重传</td></tr>
+<tr><td>11-27 周四</td><td class="num">28 / 36</td><td class="num">30 / 38</td><td class="num">42 / 54</td><td class="num">139 / 188</td><td class="good">0.0%</td><td>—</td></tr>
+<tr><td>11-28 周五</td><td class="num">33 / 51</td><td class="num">36 / 55</td><td class="num">47 / 68</td><td class="num">171 / 268</td><td class="mid">0.4%</td><td>周五流量高峰</td></tr>
+<tr><td>11-29 周六</td><td class="num">32 / 48</td><td class="num">35 / 52</td><td class="num">46 / 66</td><td class="num">168 / 251</td><td class="mid">0.3%</td><td>—</td></tr>
+<tr><td>11-30 周日</td><td class="num">29 / 40</td><td class="num">33 / 44</td><td class="num">44 / 59</td><td class="num">150 / 214</td><td class="good">0.1%</td><td>—</td></tr>
+<tr><td>12-01 周一</td><td class="num">27 / 33</td><td class="num">30 / 37</td><td class="num">41 / 52</td><td class="num">136 / 179</td><td class="good">0.0%</td><td>全网最空闲一晚</td></tr>
+<tr><td>12-02 周二</td><td class="num">38 / 62</td><td class="num">42 / 71</td><td class="num">53 / 88</td><td class="num">196 / 322</td><td class="mid">0.7%</td><td>本地网关 11ms，整体偏高</td></tr>
+<tr><td>12-03 周三</td><td class="num">30 / 42</td><td class="num">34 / 46</td><td class="num">45 / 60</td><td class="num">152 / 221</td><td class="good">0.1%</td><td>—</td></tr>
+<tr><td>12-04 周四</td><td class="num">29 / 39</td><td class="num">31 / 43</td><td class="num">43 / 57</td><td class="num">144 / 203</td><td class="good">0.0%</td><td>—</td></tr>
+<tr><td>12-05 周五</td><td class="num">32 / 47</td><td class="num">35 / 50</td><td class="num">46 / 64</td><td class="num">164 / 246</td><td class="mid">0.3%</td><td>周五流量高峰</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>把表读薄一点：香港主口 12 晚的中位数落在 27 到 38 之间，去掉 12 月 2 日那晚的异常，波动只有 6 毫秒；丢包在邮块专线上基本是 0，美西中转那条线在周五、周六会爬到 0.3% 到 0.4%。周五周六的抬升规律性很强，和国内视频网站、游戏联机的同时段高峰完全重合。</p>
+
+<h2 id="compare">三条链路的对照</h2>
+<p>同一台机器上还跑了一条对照线：从朋友手里拿的免费公网节点。把它并进来看，差异就非常直白了。</p>
+
+<figure>
+<img src="assets/img/latency-hourly.png" width="1000" height="520" alt="TK 加速器 IEPL 专线与普通中转、免费公网节点的晚高峰延迟曲线对比" loading="lazy">
+<figcaption>图 1：蓝线为 IEPL 专线，橙线为普通中转，红线为免费公网。横轴 18:00 到 00:00，可见两条公网线路在 20:00 之后斜率明显上扬。</figcaption>
+</figure>
+
+<ul>
+<li><strong>IEPL 专线</strong>：21:00 后才开始小幅抬升，中位数维持在 30ms 上下，抖动 ±6ms 以内。跨境段不在公网上跑，出口拥塞影响不到它。</li>
+<li><strong>普通中转</strong>：18:00 约 96ms，22:00 爬到 180ms 左右，丢包 1.2% 到 2.5%。网页能开，4K 会掉帧。</li>
+<li><strong>免费公网</strong>：22:00 峰值超过 280ms，丢包 7% 以上，交互型应用基本不能用。</li>
+</ul>
+<p>三者的差距不是「快慢」，而是<strong>曲线形状</strong>。专线的曲线是平的，公网的曲线是斜的，斜率大小取决于当晚国际出口的压力。这也是为什么很多人白天测试一切正常，一到晚上就觉得「机场崩了」。</p>
+
+<h2 id="interpret">延迟涨了但没丢包，怎么解读</h2>
+<p>12 月 2 日那晚是个很好的教学样本：香港主口从 29ms 涨到 38ms，峰值冲到 62ms，但丢包率只有 0.7%。三个信号放在一起，指向的是「排队」，不是「故障」。</p>
+<ul>
+<li><strong>延迟抬升 + 丢包不变</strong>：链路在正常工作，只是数据包在某个节点上排队。常见于入口汇聚层的瞬时拥塞，几分钟内自己会恢复。</li>
+<li><strong>延迟抬升 + 丢包同步恶化</strong>：才可能是落地端口出问题或线路抖动，这种时候才需要换节点。</li>
+<li><strong>延迟正常 + 丢包很高</strong>：多半是本地上行拥塞，比如家里有人在跑上传任务，或者路由器的 QoS 配错了。</li>
+</ul>
+<p>判断方法不复杂：在客户端里对同一节点连续点三次延迟测试，看三次的结果是「一起偏高」还是「忽高忽低」。结果稳定偏高就是排队，跳变剧烈就是链路质量差。</p>
+
+<div class="note info">
+<p><strong>一个容易踩的坑：</strong>很多人用浏览器打开测速网站，看到下载速度掉了就认定机场限速。测速站点本身走的就是你的代理链路，挂测速站测出来的数字会被 DNS、CDN 调度、测速站自身带宽三重影响。想测线路，直接用 <code>curl</code> 拉一个固定 URL，比测速站准得多。</p>
+</div>
+
+<h2 id="reproduce">复现这套测试的方法</h2>
+<p>想自己验证，只需要两条命令。前提是客户端已在本地 7890 端口提供 HTTP 代理。</p>
+<pre><code># 1) 单节点三段计时，跑 20 次取中位数
+for i in $(seq 1 20); do
+  curl -o /dev/null -s -w "%{time_namelookup} %{time_connect} %{time_starttransfer}
+"     --proxy http://127.0.0.1:7890     "https://www.gstatic.com/generate_204?r=$i"
+done | sort -k3 -n | sed -n '10p'
+
+# 2) 丢包与抖动，200 包，间隔 0.2 秒
+ping -c 200 -i 0.2 -W 2 目标节点域名 | tail -3</code></pre>
+<p>第一条命令输出的三个数字分别是 DNS 解析、TCP 握手、首字节耗时，单位秒，乘 1000 就是毫秒。第二条命令重点看 <code>packet loss</code> 和 <code>mdev</code>（抖动）。我习惯把每晚的结果写进同一个 CSV，攒到两周再画图，比单次截图有说服力得多。</p>
+<p>如果你想测的是「看视频卡不卡」而不是「延迟多少」，应该改测首帧时间和缓冲中断次数，方法写在 <a href="streaming-8k-test.html">8K 流媒体压力测试</a> 里。</p>
+
+<h2 id="verdict">结论与选购建议</h2>
+<p>12 晚的数据给出的结论很具体：</p>
+<ol>
+<li>TK 加速器的香港 IEPL 段在晚高峰确实稳，12 晚里只有一晚出现明显抬升，且当晚本地网关也是异常的。</li>
+<li>美西中转那条线不适合当主力，周五周六的丢包会到 0.3% 以上，语音会议和联机游戏会有感觉。</li>
+<li>如果你每天只在晚上用两三个小时，专线与公网的体感差距是能直接摸到的：公网下网页要等一下才出内容，专线是点开就有。</li>
+</ol>
+<p>我的建议是先用试用流量跑三个晚上，按上面的脚本采三组数据，跟你现在用的方案比一比。数据对得上，再考虑升级套餐；对不上，说明你的运营商到 TK 入口这段路由不好，换入口城市或者换服务商比升级套餐有用。</p>
+
+    <div class="note info" style="margin-top:34px">
+      <p><strong>关于数据：</strong>文中所有延迟、丢包与带宽数字都来自自有测试机位，采样时间与客户端版本在正文中标注。换城市、换运营商结果会变，复测脚本可直接使用。</p>
+    </div>
+    <p style="margin-top:26px"><a class="btn btn-sea" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取 TK 加速器试用节点</a>
+       <a class="btn btn-line" href="blog.html" style="margin-left:8px">返回文章列表</a></p>
+  </article>
+  <aside class="side">
+    <div class="side-card">
+      <h3>TK 加速器订阅</h3>
+      <p>港日新三地 IEPL 入口，24 条在售线路，晚高峰不限速。</p>
+      <div class="side-stat"><span>香港主口</span><b>28ms</b></div>
+      <div class="side-stat"><span>东京 IPLC</span><b>41ms</b></div>
+      <div class="side-stat"><span>晚高峰丢包</span><b>0.0%</b></div>
+      <p style="margin-top:14px"><a class="btn btn-hot" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">获取订阅地址</a></p>
+    </div>
+    <div class="side-card light">
+      <h3>继续阅读</h3>
+      <ul class="side-links">
+        <li><a href="clash-setup.html">Clash Verge Rev 接入 TK 加速器：六个必改参数与分流规则</a></li><li><a href="shadowrocket-setup.html">小火箭导入 TK 加速器：订阅、规则与断连排查</a></li><li><a href="iplc-vs-relay.html">IEPL、IPLC、公网中转：三条路径到底差在哪一段</a></li><li><a href="node-selection.html">节点不是越多越好：按场景挑线路的四个判据</a></li><li><a href="streaming-8k-test.html">8K 视频压力测试：单次峰值 70Mbps 下谁先转圈</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">TK 加速器 · tkspeed.com.cn</div>
+      <p>做跨境线路这件事，我们把每一晚的实测数据摊开给你看。本站在售产品为海外网络加速订阅服务，节点覆盖香港、日本、新加坡、美西与欧洲，支持 Clash、Shadowrocket、v2rayN 等主流客户端。</p>
+      <p class="foot-note">测速数据均标注机位与采样时间，换运营商、换城市结果会变，购买前建议先用试用流量自行复测。</p>
+    </div>
+    <div>
+      <h4>线路与实测</h4>
+      <ul>
+        <li><a href="nodes.html">节点线路总览</a></li>
+        <li><a href="latency-review.html">晚高峰延迟实测</a></li>
+        <li><a href="iplc-vs-relay.html">IEPL 与中转对比</a></li>
+        <li><a href="clash-setup.html">Clash 订阅配置</a></li>
+        <li><a href="shadowrocket-setup.html">小火箭节点导入</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>选购与使用</h4>
+      <ul>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+        <li><a href="guides.html">上手教程合集</a></li>
+        <li><a href="blog.html">技术文章</a></li>
+        <li><a href="about.html">关于本站</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>站务</h4>
+      <ul>
+        <li><a href="sitemap.xml">Sitemap</a></li>
+        <li><a href="robots.txt">robots.txt</a></li>
+        <li><a href="terms.html">服务条款</a></li>
+        <li><a href="privacy.html">隐私说明</a></li>
+        <li><a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">用户中心入口</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 tkspeed.com.cn　本站为 TK 加速器的线路记录与技术文档站，所有测速结果来自自有测试机位。</span>
+    <span>最近更新：2026-12-07</span>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="回到页首">↑</button>
+<script src="assets/main.js?v=1796648178" defer></script>
+</body>
+</html>

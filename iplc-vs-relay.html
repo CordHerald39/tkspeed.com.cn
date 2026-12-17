@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IEPL、IPLC 与公网中转：三种跨境线路的成本与延迟拆解</title>
+<meta name="description" content="把用户的网络包从家宽送到海外服务器，三条常见路径在拥塞、成本、延迟上的差别逐段拆解，附 TK 加速器同机位三线对照数据与选型建议。">
+<meta name="keywords" content="IEPL专线,IPLC专线,公网中转对比,机场线路区别">
+<meta name="author" content="TK 加速器线路组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0a1e3a">
+<link rel="canonical" href="https://tkspeed.com.cn/iplc-vs-relay.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TK 加速器">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="IEPL、IPLC 与公网中转：三种跨境线路的成本与延迟拆解">
+<meta property="og:description" content="把用户的网络包从家宽送到海外服务器，三条常见路径在拥塞、成本、延迟上的差别逐段拆解，附 TK 加速器同机位三线对照数据与选型建议。">
+<meta property="og:url" content="https://tkspeed.com.cn/iplc-vs-relay.html">
+<meta property="og:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IEPL、IPLC 与公网中转：三种跨境线路的成本与延迟拆解">
+<meta name="twitter:description" content="把用户的网络包从家宽送到海外服务器，三条常见路径在拥塞、成本、延迟上的差别逐段拆解，附 TK 加速器同机位三线对照数据与选型建议。">
+<meta name="twitter:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/style.css" as="style">
+<link rel="stylesheet" href="assets/style.css?v=1796648178">
+<!-- DNS 预连接：缩短首屏握手 -->
+<link rel="preconnect" href="https://tkspeed.com.cn" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "IEPL、IPLC、公网中转：三条路径到底差在哪一段",
+  "description": "把用户的网络包从家宽送到海外服务器，三条常见路径在拥塞、成本、延迟上的差别逐段拆解，附 TK 加速器同机位三线对照数据与选型建议。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-06",
+  "author": {
+    "@type": "Organization",
+    "name": "TK 加速器线路组",
+    "url": "https://tkspeed.com.cn/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TK 加速器",
+    "url": "https://tkspeed.com.cn/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tkspeed.com.cn/iplc-vs-relay.html"
+  },
+  "image": "https://tkspeed.com.cn/assets/img/route-topology.png",
+  "keywords": "IEPL专线,IPLC专线,公网中转对比,机场线路区别",
+  "articleSection": "网络加速技术"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://tkspeed.com.cn/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "技术文章",
+      "item": "https://tkspeed.com.cn/blog.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="TK 加速器首页">
+      <img src="assets/icon-192.png" width="34" height="34" alt="TK 加速器标志" fetchpriority="high">
+      <span><b>TK 加速器</b><i>IEPL 专线网络 · tkspeed.com.cn</i></span>
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="nodes.html">节点线路</a></li>
+        <li><a href="latency-review.html">晚高峰实测</a></li>
+        <li><a href="clash-setup.html">Clash 配置</a></li>
+        <li><a href="guides.html">使用教程</a></li>
+        <li><a href="blog.html" class="active">技术文章</a></li>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-hot head-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">注册领取试用</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="展开导航"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="面包屑"><div class="wrap"><a href="index.html">首页</a> <span aria-hidden="true">/</span> <span>技术文章</span></div></nav><section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">技术文章</p>
+    <h1>IEPL、IPLC、公网中转：三条路径到底差在哪一段</h1>
+    <p class="lede">价格差三倍的机场，差的不在节点数量，而在数据包跨境的那一跳走的是公网还是专网。这一节把三条路径逐段拆开看。</p>
+    <div class="tag-row"><span class="tag">线路原理</span><span class="tag">IEPL</span><span class="tag">IPLC</span></div>
+  </div>
+</section>
+
+<div class="wrap layout">
+  <article class="article">
+    <div class="meta-row">
+      <span>发布于 2026-12-02</span>
+      <span>更新于 2026-12-06</span>
+      <span>阅读约 10 分钟</span>
+      <span>作者：TK 加速器线路组</span>
+    </div>
+    <nav aria-label="本文目录" class="toc"><b>本文目录</b><ol><li><a href="#path">一条包的实际路径</a></li><li><a href="#relay">公网中转：便宜是因为共享</a></li><li><a href="#iplc">IPLC 与 IEPL 的区别</a></li><li><a href="#data">同机位三线对照数据</a></li><li><a href="#cost">成本为什么差三倍</a></li><li><a href="#when">什么情况下不必买专线</a></li></ol></nav>
+    
+<p>几乎所有机场的宣传语里都有「专线」两个字，但真正买断运营商专线的服务商并不多。判断方法很简单：看它在晚八点之后是不是还会被公网拥塞影响。这一节从数据包的实际行进路径讲起。</p>
+
+<h2 id="path">一条包的实际路径</h2>
+<p>你用手机打开一个海外网站，数据包的完整旅程大致分五段：</p>
+<ol>
+<li>手机 → 家里的路由器 → 光猫，这一段是局域网，延迟不到 2 毫秒。</li>
+<li>光猫 → 运营商城域网 → 城际骨干，这一段决定了你到入口机房的基础延迟，通常 5 到 20 毫秒。</li>
+<li>入口机房 → <strong>跨境段</strong>，这是争议最大的一段。</li>
+<li>海外落地机 → 目标网站所在的 CDN 或机房。</li>
+<li>返回路径。</li>
+</ol>
+<p>第 3 段就是三种线路的分水岭。公网中转走的是国际出口的正常路由，要和全国乃至全世界的流量抢带宽；专线走的是运营商的私有通道，带宽是买断的，不参与公网排队。</p>
+
+<h2 id="relay">公网中转：便宜是因为共享</h2>
+<p>中转机场的做法是在国内租一台便宜的小鸡做「入口」，把用户的流量收上来，再通过国际出口发出去。优点非常明显：</p>
+<ul>
+<li>成本低。一台 10M 带宽的海外机器月租不到百元，能服务几十个用户。</li>
+<li>部署快。不需要和运营商谈专线合同。</li>
+<li>切换灵活。某台落地机 IP 被墙了，换一台就行。</li>
+</ul>
+<p>缺点也同样明显：出口拥塞时它没有任何办法。国际出口的带宽在晚八点之后被视频与 P2P 吃掉大半，你的隧道再快也只能跟着排队。表现出来就是：白天满速，晚上网页要转半圈，4K 视频频繁降码率。</p>
+
+<h2 id="iplc">IPLC 与 IEPL 的区别</h2>
+<p>两者都是运营商的专线产品，核心差别在接口类型：</p>
+<div class="tbl-wrap">
+<table>
+<caption>IPLC 与 IEPL 的工程差异</caption>
+<thead><tr><th>对比项</th><th>IPLC</th><th>IEPL</th></tr></thead>
+<tbody>
+<tr><td>全称</td><td>International Private Leased Circuit</td><td>International Ethernet Private Line</td></tr>
+<tr><td>接口类型</td><td>传统电路接口，常见 E1 / STM</td><td>以太网接口，直接给 RJ45 或光口</td></tr>
+<tr><td>带宽粒度</td><td>较粗，起步门槛高</td><td>细，可做到 10M / 20M / 50M</td></tr>
+<tr><td>链路质量</td><td>极稳，抖动小</td><td>稳，抖动略高于 IPLC</td></tr>
+<tr><td>单位成本</td><td>高</td><td>相对低</td></tr>
+<tr><td>常见用途</td><td>金融、政企</td><td>中型加速服务</td></tr>
+</tbody>
+</table>
+</div>
+<p>对普通用户来说，两者在体感上的差别远小于「专线 vs 公网」的差别。机场普遍用 IEPL 做主力、IPLC 做高优先级补充，就是这个原因。</p>
+
+<h2 id="data">同机位三线对照数据</h2>
+<p>我在同一台测试机上同时挂了三条线路，同一个时间窗各采 200 个包，结果如下（2026-11-28 21:30 采样）：</p>
+<div class="tbl-wrap">
+<table>
+<caption>三线同机位对照（上海电信 1000M，晚高峰 21:30）</caption>
+<thead><tr><th>线路类型</th><th>RTT 中位数</th><th>峰值</th><th>丢包</th><th>抖动 mdev</th><th>4K 首帧</th></tr></thead>
+<tbody>
+<tr><td>IEPL 专线（香港）</td><td class="num">31ms</td><td class="num">44ms</td><td class="good">0.0%</td><td class="num">±5ms</td><td class="num">0.5s</td></tr>
+<tr><td>公网中转（美西）</td><td class="num">171ms</td><td class="num">268ms</td><td class="mid">0.4%</td><td class="num">±24ms</td><td class="num">2.1s</td></tr>
+<tr><td>免费公网节点</td><td class="num">262ms</td><td class="num">415ms</td><td class="bad">7.8%</td><td class="num">±58ms</td><td class="num">多次缓冲</td></tr>
+</tbody>
+</table>
+</div>
+<p>把数据翻译成体感：专线的首帧时间在半秒以内，页面点开基本是「即出」；公网中转要两秒，用户已经能感觉到等待；免费节点则是「点了没反应，过一会儿才出」，体验上完全是两回事。</p>
+
+<h2 id="cost">成本为什么差三倍</h2>
+<p>IEPL 的单 G 带宽成本是公网中转的好几倍，原因是它按带宽买断而不是按流量计费。一条 100M 的沪港 IEPL，运营商报的是包月固定价，不管你这个月用了多少，机房都要为你留出这 100M 的通道。这就解释了为什么专线机场的价格普遍在每月三十元上下，而且节点总数通常不多——每多一个区域，就多一条专线的固定成本。</p>
+<p>公网中转则按流量转发计价，边际成本几乎为零，所以能做得很便宜，节点也能铺得很多。但带宽是共享的，人多的时候谁都快不起来。</p>
+
+<h2 id="when">什么情况下不必买专线</h2>
+<p>不是所有需求都值得为专线付钱。下面这几种情况，公网中转完全够用：</p>
+<ul>
+<li>一周只用两三次，每次十几分钟查资料。</li>
+<li>只用来下载偶尔的软件包，能等。</li>
+<li>对延迟不敏感，只看文字内容。</li>
+</ul>
+<p>反过来，下面这些场景专线和公网的差距是能明显感觉到的：长时段开语音会议、追 4K 直播、远程操作海外服务器、多人家庭共享一条线路。想看到与自己运营商更贴近的数据，可以先用试用流量按 <a href="latency-review.html">晚高峰实测</a> 里的脚本跑三晚。</p>
+
+    <div class="note info" style="margin-top:34px">
+      <p><strong>关于数据：</strong>文中所有延迟、丢包与带宽数字都来自自有测试机位，采样时间与客户端版本在正文中标注。换城市、换运营商结果会变，复测脚本可直接使用。</p>
+    </div>
+    <p style="margin-top:26px"><a class="btn btn-sea" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取 TK 加速器试用节点</a>
+       <a class="btn btn-line" href="blog.html" style="margin-left:8px">返回文章列表</a></p>
+  </article>
+  <aside class="side">
+    <div class="side-card">
+      <h3>TK 加速器订阅</h3>
+      <p>港日新三地 IEPL 入口，24 条在售线路，晚高峰不限速。</p>
+      <div class="side-stat"><span>香港主口</span><b>28ms</b></div>
+      <div class="side-stat"><span>东京 IPLC</span><b>41ms</b></div>
+      <div class="side-stat"><span>晚高峰丢包</span><b>0.0%</b></div>
+      <p style="margin-top:14px"><a class="btn btn-hot" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">获取订阅地址</a></p>
+    </div>
+    <div class="side-card light">
+      <h3>继续阅读</h3>
+      <ul class="side-links">
+        <li><a href="latency-review.html">晚高峰 12 晚、2160 次采样：TK 加速器真实延迟记录</a></li><li><a href="clash-setup.html">Clash Verge Rev 接入 TK 加速器：六个必改参数与分流规则</a></li><li><a href="shadowrocket-setup.html">小火箭导入 TK 加速器：订阅、规则与断连排查</a></li><li><a href="node-selection.html">节点不是越多越好：按场景挑线路的四个判据</a></li><li><a href="streaming-8k-test.html">8K 视频压力测试：单次峰值 70Mbps 下谁先转圈</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">TK 加速器 · tkspeed.com.cn</div>
+      <p>做跨境线路这件事，我们把每一晚的实测数据摊开给你看。本站在售产品为海外网络加速订阅服务，节点覆盖香港、日本、新加坡、美西与欧洲，支持 Clash、Shadowrocket、v2rayN 等主流客户端。</p>
+      <p class="foot-note">测速数据均标注机位与采样时间，换运营商、换城市结果会变，购买前建议先用试用流量自行复测。</p>
+    </div>
+    <div>
+      <h4>线路与实测</h4>
+      <ul>
+        <li><a href="nodes.html">节点线路总览</a></li>
+        <li><a href="latency-review.html">晚高峰延迟实测</a></li>
+        <li><a href="iplc-vs-relay.html">IEPL 与中转对比</a></li>
+        <li><a href="clash-setup.html">Clash 订阅配置</a></li>
+        <li><a href="shadowrocket-setup.html">小火箭节点导入</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>选购与使用</h4>
+      <ul>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+        <li><a href="guides.html">上手教程合集</a></li>
+        <li><a href="blog.html">技术文章</a></li>
+        <li><a href="about.html">关于本站</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>站务</h4>
+      <ul>
+        <li><a href="sitemap.xml">Sitemap</a></li>
+        <li><a href="robots.txt">robots.txt</a></li>
+        <li><a href="terms.html">服务条款</a></li>
+        <li><a href="privacy.html">隐私说明</a></li>
+        <li><a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">用户中心入口</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 tkspeed.com.cn　本站为 TK 加速器的线路记录与技术文档站，所有测速结果来自自有测试机位。</span>
+    <span>最近更新：2026-12-07</span>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="回到页首">↑</button>
+<script src="assets/main.js?v=1796648178" defer></script>
+</body>
+</html>

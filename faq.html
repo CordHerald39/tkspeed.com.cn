@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TK 加速器常见问题｜订阅、速度、客户端与售后 18 问</title>
+<meta name="description" content="TK 加速器常见问题：订阅同步、设备数限制、晚高峰速度、Windows 与 iOS 客户端选择、路由器全局代理、发票与退订规则，共 18 个问题逐条解答。">
+<meta name="keywords" content="TK加速器FAQ,机场常见问题,订阅同步,客户端选择">
+<meta name="author" content="TK 加速器线路组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0a1e3a">
+<link rel="canonical" href="https://tkspeed.com.cn/faq.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TK 加速器">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="TK 加速器常见问题｜订阅、速度、客户端与售后 18 问">
+<meta property="og:description" content="TK 加速器常见问题：订阅同步、设备数限制、晚高峰速度、Windows 与 iOS 客户端选择、路由器全局代理、发票与退订规则，共 18 个问题逐条解答。">
+<meta property="og:url" content="https://tkspeed.com.cn/faq.html">
+<meta property="og:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TK 加速器常见问题｜订阅、速度、客户端与售后 18 问">
+<meta name="twitter:description" content="TK 加速器常见问题：订阅同步、设备数限制、晚高峰速度、Windows 与 iOS 客户端选择、路由器全局代理、发票与退订规则，共 18 个问题逐条解答。">
+<meta name="twitter:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/style.css" as="style">
+<link rel="stylesheet" href="assets/style.css?v=1796648178">
+<!-- DNS 预连接：缩短首屏握手 -->
+<link rel="preconnect" href="https://tkspeed.com.cn" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "订阅多久同步一次节点？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "订阅地址固定，节点增删都在服务端完成，客户端拉取即生效。把更新间隔设成 3600 秒就够，设成一两分钟反而容易触发订阅接口限频，表现是一直拉不到配置。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "一个账号能同时登录几台设备？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "按套餐限制：轻量版 2 台、标准版 5 台、专业版不限。共用同一账号的设备按在线数计算，超出后最早登录的设备会被挤下线，重新登录即可恢复。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "订阅链接可以分享给朋友吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不建议。订阅链接等同于账号凭证，分享等于把流量和同时在线的额度一起分出去，还可能因为对方的行为导致落地 IP 段被目标站点限制。需要多人使用时，请各自购买套餐。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "忘记密码怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "登录页点「找回密码」，用注册邮箱接收重置邮件。超过 1 小时没收到，先看垃圾邮件目录，再提交工单提供注册邮箱与最近一笔订单号。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "连上了但网页打不开，先查什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "按顺序查三步：一，ping 本地网关看局域网是否正常；二，看客户端里节点延迟与丢包；三，检查 DNS 配置是否启用了 fallback-filter。九成情况是第二或第三步。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "晚高峰明显变慢，是限速吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TK 加速器在高峰时段不设速率限制。变慢通常来自两个原因：所选线路的落地端口拥塞，或者本地运营商到入口这一跳排队。换同区域备用线路即可验证。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "测速网站显示只有 30Mbps，套餐标称更高？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "测速站的数字受 DNS、CDN 调度和测速站自身带宽三重影响，不等于线路能力。想测线路本身，用 curl 拉一个固定 URL 看三段计时，方法见实测记录页里的脚本。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "看 4K 视频会频繁掉码率？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "先确认所选节点带宽不低于 50Mbps，再确认丢包为 0。香港主口和东京 IPLC 在这两项上都达标。如果三条同类线路同时掉档，说明是出口带宽不足，需要换更高档位的套餐。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "游戏联机延迟高、偶尔瞬移？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "游戏看的是抖动而不是平均延迟。选抖动在 ±5 毫秒以内的香港 IEPL 线路，并把测速组的 tolerance 设为 50，避免节点在几毫秒波动时来回切换。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Windows 上推荐哪个客户端？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clash Verge Rev，界面完整、内核是 Meta，支持规则集和 TUN。它会把系统代理和规则都管理好，新手不用碰配置文件也能用。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "iOS 用什么客户端？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Shadowrocket 最常用，买断制。导入订阅后记得在系统设置里关闭「限制 IP 地址跟踪」与「iCloud 私密转发」，否则会出现连上但打不开的情况。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "路由器能全局代理吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。OpenWrt 上安装 ShellCrash 并导入订阅，开启 TUN 或透明代理，局域网内的电视盒子、游戏机都能直接走专线。内存建议 512MB 以上。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "订阅导入后节点列表是空的？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "多半是订阅地址复制时带了空格或换行。其次检查客户端 UA 前缀，Clash 系要选 clash.meta 才能拿到完整规则格式。最后确认系统时间没有偏差过大。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以先试用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "新注册账号可以在用户中心领取体验流量，足够跑两三个晚上的实测。建议按实测页里的脚本采数据，和你现用的方案对比之后再决定是否购买。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "能不能开发票？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。在用户中心订单页提交开票申请，填写抬头与税号，电子发票三个工作日内发送到账号邮箱。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持哪些付款方式？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支持常见的在线支付方式，具体以用户中心结算页可选项目为准。年付订单在结算页会自动应用折扣，不需要额外输入优惠码。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "退订怎么算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "首次购买 7 天内且已用流量不超过 5GB，可按剩余天数比例退订。流量包与已使用部分不退。申请入口在订单页。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="TK 加速器首页">
+      <img src="assets/icon-192.png" width="34" height="34" alt="TK 加速器标志" fetchpriority="high">
+      <span><b>TK 加速器</b><i>IEPL 专线网络 · tkspeed.com.cn</i></span>
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="nodes.html">节点线路</a></li>
+        <li><a href="latency-review.html">晚高峰实测</a></li>
+        <li><a href="clash-setup.html">Clash 配置</a></li>
+        <li><a href="guides.html">使用教程</a></li>
+        <li><a href="blog.html">技术文章</a></li>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html" class="active">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-hot head-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">注册领取试用</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="展开导航"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="面包屑"><div class="wrap"><a href="index.html">首页</a> <span aria-hidden="true">/</span> <span>常见问题</span></div></nav><section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">常见问题</p>
+    <h1>18 个问题，按你实际会遇到的顺序排</h1>
+    <p class="lede">账号、速度、客户端、售后四组。每条都给具体动作，不给「请联系客服」这种废话。</p>
+    <div class="tag-row"><span class="tag">18 个问题</span><span class="tag">持续更新</span></div>
+  </div>
+</section>
+<section class="section"><div class="wrap"><h2 style="margin:0 0 14px">账号与订阅</h2><div class="faq" style="margin-bottom:34px"><details class="qa"><summary>订阅多久同步一次节点？</summary><div class="a"><p>订阅地址固定，节点增删都在服务端完成，客户端拉取即生效。把更新间隔设成 3600 秒就够，设成一两分钟反而容易触发订阅接口限频，表现是一直拉不到配置。</p></div></details><details class="qa"><summary>一个账号能同时登录几台设备？</summary><div class="a"><p>按套餐限制：轻量版 2 台、标准版 5 台、专业版不限。共用同一账号的设备按在线数计算，超出后最早登录的设备会被挤下线，重新登录即可恢复。</p></div></details><details class="qa"><summary>订阅链接可以分享给朋友吗？</summary><div class="a"><p>不建议。订阅链接等同于账号凭证，分享等于把流量和同时在线的额度一起分出去，还可能因为对方的行为导致落地 IP 段被目标站点限制。需要多人使用时，请各自购买套餐。</p></div></details><details class="qa"><summary>忘记密码怎么办？</summary><div class="a"><p>登录页点「找回密码」，用注册邮箱接收重置邮件。超过 1 小时没收到，先看垃圾邮件目录，再提交工单提供注册邮箱与最近一笔订单号。</p></div></details></div><h2 style="margin:0 0 14px">连接与速度</h2><div class="faq" style="margin-bottom:34px"><details class="qa"><summary>连上了但网页打不开，先查什么？</summary><div class="a"><p>按顺序查三步：一，ping 本地网关看局域网是否正常；二，看客户端里节点延迟与丢包；三，检查 DNS 配置是否启用了 fallback-filter。九成情况是第二或第三步。</p></div></details><details class="qa"><summary>晚高峰明显变慢，是限速吗？</summary><div class="a"><p>TK 加速器在高峰时段不设速率限制。变慢通常来自两个原因：所选线路的落地端口拥塞，或者本地运营商到入口这一跳排队。换同区域备用线路即可验证。</p></div></details><details class="qa"><summary>测速网站显示只有 30Mbps，套餐标称更高？</summary><div class="a"><p>测速站的数字受 DNS、CDN 调度和测速站自身带宽三重影响，不等于线路能力。想测线路本身，用 curl 拉一个固定 URL 看三段计时，方法见实测记录页里的脚本。</p></div></details><details class="qa"><summary>看 4K 视频会频繁掉码率？</summary><div class="a"><p>先确认所选节点带宽不低于 50Mbps，再确认丢包为 0。香港主口和东京 IPLC 在这两项上都达标。如果三条同类线路同时掉档，说明是出口带宽不足，需要换更高档位的套餐。</p></div></details><details class="qa"><summary>游戏联机延迟高、偶尔瞬移？</summary><div class="a"><p>游戏看的是抖动而不是平均延迟。选抖动在 ±5 毫秒以内的香港 IEPL 线路，并把测速组的 tolerance 设为 50，避免节点在几毫秒波动时来回切换。</p></div></details></div><h2 style="margin:0 0 14px">客户端</h2><div class="faq" style="margin-bottom:34px"><details class="qa"><summary>Windows 上推荐哪个客户端？</summary><div class="a"><p>Clash Verge Rev，界面完整、内核是 Meta，支持规则集和 TUN。它会把系统代理和规则都管理好，新手不用碰配置文件也能用。</p></div></details><details class="qa"><summary>iOS 用什么客户端？</summary><div class="a"><p>Shadowrocket 最常用，买断制。导入订阅后记得在系统设置里关闭「限制 IP 地址跟踪」与「iCloud 私密转发」，否则会出现连上但打不开的情况。</p></div></details><details class="qa"><summary>路由器能全局代理吗？</summary><div class="a"><p>可以。OpenWrt 上安装 ShellCrash 并导入订阅，开启 TUN 或透明代理，局域网内的电视盒子、游戏机都能直接走专线。内存建议 512MB 以上。</p></div></details><details class="qa"><summary>订阅导入后节点列表是空的？</summary><div class="a"><p>多半是订阅地址复制时带了空格或换行。其次检查客户端 UA 前缀，Clash 系要选 clash.meta 才能拿到完整规则格式。最后确认系统时间没有偏差过大。</p></div></details></div><h2 style="margin:0 0 14px">购买与售后</h2><div class="faq" style="margin-bottom:34px"><details class="qa"><summary>可以先试用吗？</summary><div class="a"><p>新注册账号可以在用户中心领取体验流量，足够跑两三个晚上的实测。建议按实测页里的脚本采数据，和你现用的方案对比之后再决定是否购买。</p></div></details><details class="qa"><summary>能不能开发票？</summary><div class="a"><p>可以。在用户中心订单页提交开票申请，填写抬头与税号，电子发票三个工作日内发送到账号邮箱。</p></div></details><details class="qa"><summary>支持哪些付款方式？</summary><div class="a"><p>支持常见的在线支付方式，具体以用户中心结算页可选项目为准。年付订单在结算页会自动应用折扣，不需要额外输入优惠码。</p></div></details><details class="qa"><summary>退订怎么算？</summary><div class="a"><p>首次购买 7 天内且已用流量不超过 5GB，可按剩余天数比例退订。流量包与已使用部分不退。申请入口在订单页。</p></div></details></div><div class="note info"><p>没有找到你的问题？在用户中心提交工单，附上客户端名称、版本号、所选线路与 <code>ping</code> 结果，处理会快很多。</p></div><p style="margin-top:24px"><a class="btn btn-hot" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">注册并提交工单</a></p></div></section></main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">TK 加速器 · tkspeed.com.cn</div>
+      <p>做跨境线路这件事，我们把每一晚的实测数据摊开给你看。本站在售产品为海外网络加速订阅服务，节点覆盖香港、日本、新加坡、美西与欧洲，支持 Clash、Shadowrocket、v2rayN 等主流客户端。</p>
+      <p class="foot-note">测速数据均标注机位与采样时间，换运营商、换城市结果会变，购买前建议先用试用流量自行复测。</p>
+    </div>
+    <div>
+      <h4>线路与实测</h4>
+      <ul>
+        <li><a href="nodes.html">节点线路总览</a></li>
+        <li><a href="latency-review.html">晚高峰延迟实测</a></li>
+        <li><a href="iplc-vs-relay.html">IEPL 与中转对比</a></li>
+        <li><a href="clash-setup.html">Clash 订阅配置</a></li>
+        <li><a href="shadowrocket-setup.html">小火箭节点导入</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>选购与使用</h4>
+      <ul>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+        <li><a href="guides.html">上手教程合集</a></li>
+        <li><a href="blog.html">技术文章</a></li>
+        <li><a href="about.html">关于本站</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>站务</h4>
+      <ul>
+        <li><a href="sitemap.xml">Sitemap</a></li>
+        <li><a href="robots.txt">robots.txt</a></li>
+        <li><a href="terms.html">服务条款</a></li>
+        <li><a href="privacy.html">隐私说明</a></li>
+        <li><a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">用户中心入口</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 tkspeed.com.cn　本站为 TK 加速器的线路记录与技术文档站，所有测速结果来自自有测试机位。</span>
+    <span>最近更新：2026-12-07</span>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="回到页首">↑</button>
+<script src="assets/main.js?v=1796648178" defer></script>
+</body>
+</html>

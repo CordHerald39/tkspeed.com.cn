@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>关于本站｜TK 加速器线路记录与测试方法</title>
+<meta name="description" content="关于 tkspeed.com.cn：本站在做什么、测试机位与采样方法、数据口径、内容更新节奏，以及与 TK 加速器订阅服务的关系说明。">
+<meta name="keywords" content="TK加速器,关于本站,测速方法">
+<meta name="author" content="TK 加速器线路组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0a1e3a">
+<link rel="canonical" href="https://tkspeed.com.cn/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TK 加速器">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="关于本站｜TK 加速器线路记录与测试方法">
+<meta property="og:description" content="关于 tkspeed.com.cn：本站在做什么、测试机位与采样方法、数据口径、内容更新节奏，以及与 TK 加速器订阅服务的关系说明。">
+<meta property="og:url" content="https://tkspeed.com.cn/about.html">
+<meta property="og:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="关于本站｜TK 加速器线路记录与测试方法">
+<meta name="twitter:description" content="关于 tkspeed.com.cn：本站在做什么、测试机位与采样方法、数据口径、内容更新节奏，以及与 TK 加速器订阅服务的关系说明。">
+<meta name="twitter:image" content="https://tkspeed.com.cn/assets/og-cover.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/style.css" as="style">
+<link rel="stylesheet" href="assets/style.css?v=1796648178">
+<!-- DNS 预连接：缩短首屏握手 -->
+<link rel="preconnect" href="https://tkspeed.com.cn" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "关于本站",
+  "url": "https://tkspeed.com.cn/about.html",
+  "inLanguage": "zh-CN",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "TK 加速器",
+    "url": "https://tkspeed.com.cn/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="TK 加速器首页">
+      <img src="assets/icon-192.png" width="34" height="34" alt="TK 加速器标志" fetchpriority="high">
+      <span><b>TK 加速器</b><i>IEPL 专线网络 · tkspeed.com.cn</i></span>
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="nodes.html">节点线路</a></li>
+        <li><a href="latency-review.html">晚高峰实测</a></li>
+        <li><a href="clash-setup.html">Clash 配置</a></li>
+        <li><a href="guides.html">使用教程</a></li>
+        <li><a href="blog.html">技术文章</a></li>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-hot head-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">注册领取试用</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="展开导航"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="面包屑"><div class="wrap"><a href="index.html">首页</a> <span aria-hidden="true">/</span> <span>关于本站</span></div></nav><section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">关于本站</p>
+    <h1>一个把测速数据放出来的线路记录站</h1>
+    <p class="lede">tkspeed.com.cn 是 TK 加速器的线路与技术文档站。这里的每一组数字都来自我们自己的测试机位，机位参数、客户端版本和采样脚本都写在页面上。</p>
+    <div class="tag-row"><span class="tag">独立测试机位</span><span class="tag">数据可复现</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap layout" style="padding-top:0">
+    <article class="article">
+      <h2>为什么要做这个站</h2>
+      <p>选加速器这件事最麻烦的地方在于信息不对称。宣传页上永远是最好那一天的截图，论坛上又充满情绪化的「卡到不能用」。两种情况都没有帮助，因为它们都没告诉你：在什么时间、什么网络、跑什么应用的情况下，得到了什么结果。</p>
+      <p>我们决定把自己每天的采样摊开：机位固定、时间段固定、脚本固定，只换线路做对照。这样做出来的数据不一定好看，但它能回答一个具体问题——这条线路在晚八点之后会不会拖后腿。</p>
+
+      <h2>测试机位</h2>
+      <ul>
+        <li><strong>主测机位</strong>：上海电信 1000M 下行 / 100M 上行，光猫桥接，路由器拨号，测试机网线直连，Windows 11 24H2。</li>
+        <li><strong>副测机位</strong>：广州联通 500M，用于验证华南入口的路由差异。</li>
+        <li><strong>移动端机位</strong>：iPhone（5G）与 Android（Wi-Fi 6），主要验证 iOS 与 Android 客户端的表现差异。</li>
+        <li><strong>路由器机位</strong>：ARM 四核 / 512MB OpenWrt 软路由，用于全网关场景的吞吐测试。</li>
+      </ul>
+
+      <h2>数据口径</h2>
+      <p>看我们的表格之前，有三条口径要先说清楚：</p>
+      <ol>
+        <li>延迟全部是 <strong>RTT 中位数</strong>，不是平均值。平均值会被偶发的抖动拉高，中位数更能代表日常体感。</li>
+        <li>丢包率按每组 200 个包的统计结果计算，低于 0.1% 时标记为 0.0% 是因为样本量不足以分辨。</li>
+        <li>带宽测试使用多线程下载取峰值，并同时记录单线程结果，用于区分「总带宽不足」和「单连接限速」。</li>
+      </ol>
+      <div class="note"><p>测速结果是特定机位、特定时段的观测，不是性能承诺。换城市、换运营商、换设备都可能得到不同数字，这也是我们公开脚本的原因。</p></div>
+
+      <h2>内容更新节奏</h2>
+      <ul>
+        <li>每天：自动采样脚本在 21:00 至 23:00 跑一次，原始数据入库。</li>
+        <li>每周：更新线路清单与延迟汇总表。</li>
+        <li>每月：发布一篇完整实测文章，包含逐日明细与异常说明。</li>
+        <li>季度：更新客户端配置文档，跟进 Clash Verge、Homebrew 等工具的版本变化。</li>
+      </ul>
+
+      <h2>与订阅服务的关系</h2>
+      <p>本站在页面中提供了 TK 加速器订阅服务的注册入口，用户通过这些入口注册后，我们获得相应的推广收益。这部分收益用于支付测试机位、带宽与素材制作的成本。除此之外，页面里出现的其他网站或工具链接均为测试所用，不含商业合作。</p>
+      <p>如果你发现页面数据与你的实测差距很大，欢迎带上你的机位信息指出。我们会把它加入下一期的对照，而不是删掉不利的数据。</p>
+
+      <h2>联系与反馈</h2>
+      <p>内容纠错、数据疑问、合作申请，都可以通过用户中心的工单提交，标题注明「站点反馈」。涉及技术细节的问题，请附上客户端版本号与 ping 结果，回复会更快。</p>
+    </article>
+    <aside class="side">
+      <div class="side-card">
+        <h3>机位参数</h3>
+        <div class="side-stat"><span>主测宽带</span><b>电信 1000M</b></div>
+        <div class="side-stat"><span>本地网关</span><b>5-8ms</b></div>
+        <div class="side-stat"><span>客户端</span><b>CV Rev 1.7.9</b></div>
+        <div class="side-stat"><span>采样时段</span><b>21:00-23:00</b></div>
+      </div>
+      <div class="side-card light">
+        <h3>相关页面</h3>
+        <ul class="side-links">
+          <li><a href="latency-review.html">晚高峰延迟实测</a></li>
+          <li><a href="nodes.html">线路清单</a></li>
+          <li><a href="pricing.html">套餐价格</a></li>
+          <li><a href="terms.html">服务条款</a></li>
+          <li><a href="privacy.html">隐私说明</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">TK 加速器 · tkspeed.com.cn</div>
+      <p>做跨境线路这件事，我们把每一晚的实测数据摊开给你看。本站在售产品为海外网络加速订阅服务，节点覆盖香港、日本、新加坡、美西与欧洲，支持 Clash、Shadowrocket、v2rayN 等主流客户端。</p>
+      <p class="foot-note">测速数据均标注机位与采样时间，换运营商、换城市结果会变，购买前建议先用试用流量自行复测。</p>
+    </div>
+    <div>
+      <h4>线路与实测</h4>
+      <ul>
+        <li><a href="nodes.html">节点线路总览</a></li>
+        <li><a href="latency-review.html">晚高峰延迟实测</a></li>
+        <li><a href="iplc-vs-relay.html">IEPL 与中转对比</a></li>
+        <li><a href="clash-setup.html">Clash 订阅配置</a></li>
+        <li><a href="shadowrocket-setup.html">小火箭节点导入</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>选购与使用</h4>
+      <ul>
+        <li><a href="pricing.html">套餐价格</a></li>
+        <li><a href="faq.html">常见问题</a></li>
+        <li><a href="guides.html">上手教程合集</a></li>
+        <li><a href="blog.html">技术文章</a></li>
+        <li><a href="about.html">关于本站</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>站务</h4>
+      <ul>
+        <li><a href="sitemap.xml">Sitemap</a></li>
+        <li><a href="robots.txt">robots.txt</a></li>
+        <li><a href="terms.html">服务条款</a></li>
+        <li><a href="privacy.html">隐私说明</a></li>
+        <li><a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">用户中心入口</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 tkspeed.com.cn　本站为 TK 加速器的线路记录与技术文档站，所有测速结果来自自有测试机位。</span>
+    <span>最近更新：2026-12-07</span>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="回到页首">↑</button>
+<script src="assets/main.js?v=1796648178" defer></script>
+</body>
+</html>
